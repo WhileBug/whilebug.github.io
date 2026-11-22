@@ -1,0 +1,47 @@
+# Impact links shown first in a paper's link row, keyed by the BibTeX key in papers.bib.
+# org:  key from _data/impact_orgs.yml (logo + text color)
+# text: label shown in [ ]
+# url:  optional; leave empty to show the label without a link
+
+marissa2026measuring:
+  - org: mentor
+    text: Mentored intern project
+
+wang2026metapi:
+  - org: nvidia
+    text: Adopted by NVIDIA Nemotron
+    url: # add the public link when available
+
+shen2025sap:
+  - org: bytedance
+    text: Adopted by ByteDance
+
+wang2025agentarmor:
+  - org: bytedance
+    text: Adopted by ByteDance
+
+wang2024astra:
+  - org: baidu
+    text: Adopted by Baidu
+
+jiang2024secdt:
+  - org: tencent
+    text: Adopted by Tencent
+
+# tang2026geohunter (GEOHunter): no Google label; the Google co-author asked not to list Google.
+
+# Not on the site yet: once these papers are in papers.bib, replace the placeholder
+# keys below with their BibTeX keys and uncomment.
+#
+# <authbench-bib-key>:
+#   - org: google
+#     text: Collaboration with Google
+# <metaoa-bib-key>:
+#   - org: nvidia
+#     text: Adopted by NVIDIA
+# <authstudy-bib-key>:
+#   - org: google
+#     text: Collaboration with Google
+# <agentos-bib-key>:
+#   - org: amazon
+#     text: Collaboration with Amazon

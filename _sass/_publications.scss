@@ -427,3 +427,61 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
   }
 }
+
+// Impact links ("Adopted by ...", "Collaboration with ...", mentoring): same [ ] style as the
+// other links, but text, brackets and icon take the organization's color (_data/impact_orgs.yml)
+.publications ol.bibliography li .links a.btn.btn-impact {
+  --impact-text: var(--impact-color);
+  // flex drops the template's whitespace before the closing "]"
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--impact-text);
+  font-weight: 700;
+
+  &::before,
+  &::after {
+    color: var(--impact-text);
+  }
+
+  .impact-text {
+    color: var(--impact-text);
+  }
+
+  // multi-color brands (Google)
+  .impact-gradient {
+    background-image: var(--impact-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .impact-logo {
+    height: 1.15em;
+    width: auto;
+    max-width: 1.7em;
+    margin: 0 0.3em 0 0;
+    padding: 1px;
+    vertical-align: -0.22em;
+    object-fit: contain;
+    background: #fff; // keeps dark logos (Baidu paw) visible on the dark theme
+    border-radius: 3px;
+  }
+
+  i {
+    --link-brand: var(--impact-text);
+  }
+
+  // no url yet: a label, not a link
+  &:not([href]) {
+    cursor: default;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+html[data-theme="dark"] .publications ol.bibliography li .links a.btn.btn-impact {
+  --impact-text: var(--impact-color-dark);
+}

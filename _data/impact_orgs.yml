@@ -1,0 +1,35 @@
+# Organizations for the paper impact links ("Adopted by ...", "Collaboration with ...", mentoring).
+# Used by _data/paper_impact.yml and rendered in _includes/bib_links.liquid.
+# logo:     image under assets/img/ (or `icon:` for a Font Awesome class)
+# color:    text color on the light theme (the brand color, darkened where needed for contrast)
+# dark:     text color on the dark theme
+# gradient: optional multi-color text instead of `color` (e.g. Google)
+nvidia:
+  logo: orgs/nvidia.png
+  color: "#4E8A00"
+  dark: "#76B900"
+bytedance:
+  logo: badges/ByteDance.png
+  color: "#325AB4"
+  dark: "#6EA8FF"
+tencent:
+  logo: orgs/tencent.png
+  color: "#0052D9"
+  dark: "#6E9BFF"
+baidu:
+  logo: badges/Baidu.png
+  color: "#2932E1"
+  dark: "#8C91FF"
+google:
+  logo: orgs/google.png
+  color: "#4285F4"
+  dark: "#8AB4F8"
+  gradient: "linear-gradient(90deg, #4285F4 0%, #4285F4 30%, #EA4335 50%, #FBBC05 72%, #34A853 100%)"
+amazon:
+  logo: venues/amazon.png
+  color: "#C45500"
+  dark: "#FF9900"
+mentor:
+  icon: fa-solid fa-chalkboard-user
+  color: "#7C3AED"
+  dark: "#B794FF"

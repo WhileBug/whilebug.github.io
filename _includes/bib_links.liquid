@@ -11,6 +11,28 @@
 {% endcomment %}
 {% assign e = include.entry | default: entry %}
 <div class="links">
+  {% comment %}
+    Impact links (adopted by / collaboration / mentoring) from _data/paper_impact.yml,
+    in the organization's color with its logo (_data/impact_orgs.yml). No url -> plain label.
+  {% endcomment %}
+  {% for impact in site.data.paper_impact[e.key] %}
+    {% assign org = site.data.impact_orgs[impact.org] %}
+    <a
+      class="btn btn-sm z-depth-0 btn-impact impact-{{ impact.org }}"
+      {% if impact.url %}
+        href="{{ impact.url }}"
+      {% endif %}
+      role="{% if impact.url %}button{% else %}note{% endif %}"
+      style="--impact-color: {{ org.color }}; --impact-color-dark: {{ org.dark | default: org.color }};{% if org.gradient %} --impact-gradient: {{ org.gradient }};{% endif %}"
+    >
+      {%- if org.logo -%}
+        <img class="impact-logo" src="{{ org.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">
+      {%- elsif org.icon -%}
+        <i class="{{ org.icon }}"></i>
+      {%- endif -%}
+      <span class="impact-text{% if org.gradient %} impact-gradient{% endif %}">{{ impact.text }}</span>
+    </a>
+  {% endfor %}
   {% if e.abstract %}
     <a class="abstract btn btn-sm z-depth-0 btn-abs" role="button"><i class="fa-solid fa-align-left"></i>Abs</a>
   {% endif %}
@@ -55,7 +77,7 @@
     {% elsif html_url contains 'springer' %}
       {% assign html_icon = 'ai ai-springer' -%}
       {%- assign html_class = 'btn-springer' %}
-    {% elsif html_url contains 'thecvf.com' or html_url contains 'aaai.org' or html_url contains 'ijcai.org' %}
+    {% elsif html_url contains 'thecvf.com' or html_url contains 'aaai.org' or html_url contains 'ijcai.org' or html_url contains 'nips.cc' %}
       {% assign html_icon = 'fa-solid fa-book-open' %}
     {% endif %}
     <a href="{{ html_url }}" class="btn btn-sm z-depth-0 {{ html_class }}" role="button"><i class="{{ html_icon }}"></i>HTML</a>
