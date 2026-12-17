@@ -10,6 +10,21 @@ CCS:
   category: security
   icon: badges/ACM.png
   publisher: badges/ACM.png
+USENIX Security:
+  name: USENIX Security Symposium
+  category: security
+  icon: venues/usenix.png
+  publisher: venues/usenix.png
+NDSS:
+  name: Network and Distributed System Security Symposium
+  category: security
+  icon: venues/ndss.png
+  publisher: venues/ndss.png
+SaTML:
+  name: IEEE Conference on Secure and Trustworthy Machine Learning
+  category: security
+  icon: venues/satml.png
+  publisher: venues/ieee.png
 
 # --- AI / ML ---
 NeurIPS:

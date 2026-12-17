@@ -3,7 +3,7 @@
   image: research/ai-agent-security.svg
   anchor: ai-agent-security
   papers:
-    - title: "[Arxiv-2026] PI-SoK: The Landscape of Prompt Injection Threats in LLM Agents"
+    - title: "[SaTML-2027] PI-SoK: The Landscape of Prompt Injection Threats in LLM Agents"
       url: https://arxiv.org/abs/2602.10453
     - title: "[Arxiv-2025] AgentArmor: Enforcing Program Analysis on Agent Runtime Trace to Defend Against Prompt Injection"
       url: https://www.arxiv.org/abs/2508.01249

@@ -33,6 +33,12 @@
   logo: venues/acl.svg
 - term: NeurIPS 2026
   logo: venues/neurips.svg
+- term: SaTML 2027
+  logo: venues/satml.png
+- term: USENIX Security 2027
+  logo: venues/usenix.png
+- term: NDSS 2027
+  logo: venues/ndss.png
 # arXiv links are lowercase (arxiv.org), so the capitalized term only matches prose
 - term: arXiv
   logo: venues/arxiv.png
