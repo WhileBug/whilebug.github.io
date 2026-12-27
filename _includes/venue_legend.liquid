@@ -1,9 +1,24 @@
-{% comment %} Color key for the venue tags on publication thumbnails (_data/venue_categories.yml) {% endcomment %}
+{% comment %} A static colour key when bibsearch is off, otherwise a row of filters. {% endcomment %}
 <ul class="venue-legend" aria-label="Venue categories">
+  {% if site.bib_search %}
+    <li>
+      <button class="venue-filter" type="button" data-category="" aria-pressed="true" disabled>
+        {% include venue_icon.liquid key='all' %}
+        All
+      </button>
+    </li>
+  {% endif %}
   {% for category in site.data.venue_categories %}
-    <li style="--venue-color: {{ category.color }}">
-      <i class="{{ category.icon }}"></i>
-      {{ category.label }}
+    <li class="category-{{ category.key }}" style="--venue-color: {{ category.color }}">
+      {% capture label %}
+        {% include venue_icon.liquid key=category.key %}
+        {{ category.label }}
+      {% endcapture %}
+      {% if site.bib_search %}
+        <button class="venue-filter" type="button" data-category="{{ category.key }}" aria-pressed="false" disabled>{{ label }}</button>
+      {% else %}
+        <span class="venue-filter">{{ label }}</span>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

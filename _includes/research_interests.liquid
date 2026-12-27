@@ -14,12 +14,18 @@
         <ul class="research-links">
           {% for topic in topics %}
             <li>
-              <a href="{{ '/research/' | relative_url }}#{{ topic.anchor }}" title="{{ topic.description | escape }}">{{ topic.name }}</a>
+              <a href="{{ '/research/' | relative_url }}#{{ topic.anchor }}" title="{{ topic.description | escape }}">
+                {% include research_glyph.liquid topic=topic.anchor %}
+                {{ topic.name }}
+              </a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
-        <p>{{ topics.first.description }}</p>
+        <p class="topic-summary">
+          {% include research_glyph.liquid topic=topics.first.anchor %}
+          {{ topics.first.description }}
+        </p>
       {% endif %}
     </li>
   {% endfor %}

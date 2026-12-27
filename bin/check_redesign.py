@@ -105,7 +105,7 @@ def css_vars(css, selector_regex):
 def check_tokens():
     index = read_site("index.html")
     css = read_site("assets/css/main.css")
-    for font in ("cormorant-garamond", "source-sans-3"):
+    for font in ("dm-sans", "lora"):
         filename = f"{font}.woff2"
         expect(filename in css and filename in index, f"{filename} missing from styles or preloads")
         expect((SITE / "assets/fonts" / filename).read_bytes()[:4] == b"wOF2", f"invalid font {filename}")
@@ -277,6 +277,15 @@ def check_sections():
 
 def check_pubs():
     html = read_site("publications/index.html")
+    categories = re.findall(r"^- key: (\S+)", read_src("_data/venue_categories.yml"), re.M)
+    legend = between(html, '<ul class="venue-legend"', "</ul>")
+    icons = re.findall(r'<svg class="venue-glyph".*?</svg>', legend, re.S)
+    searchable = re.search(r"^bib_search:\s*true", read_src("_config.yml"), re.M)
+    expected = ["", *categories] if searchable else categories
+    expect(len(icons) == len(set(icons)) == len(expected), "expected distinct publication category icons")
+    if searchable:
+        expect(re.findall(r'data-category="([^"]*)"', legend) == expected, "venue filters differ from category data")
+    expect(re.search(r'main\.css\?v=\d+"', html) is not None, "main stylesheet missing build timestamp")
     titles = html.count('<div class="title">')
     expect(titles == bib_entries(), f"publications page shows {titles} papers, papers.bib has {bib_entries()}")
     awards = html.count('class="award-line"')
@@ -319,6 +328,10 @@ def check_research():
     for page, block in (("home", home), ("research", article)):
         icons = re.findall(r'<svg class="research-emblem".*?</svg>', block, re.S)
         expect(len(icons) == len(groups) == len(set(icons)), f"{page}: expected one distinct emblem per group")
+        topics = re.findall(r'<svg class="topic-glyph" data-topic="([^"]+)".*?>(.*?)</svg>', block, re.S)
+        anchors = re.findall(r"^  anchor: (\S+)", read_src("_data/research_areas.yml"), re.M)
+        expect([key for key, _ in topics] == anchors, f"{page}: topic icons out of order or missing")
+        expect(len({shape for _, shape in topics}) == len(anchors), f"{page}: duplicate topic artwork")
         for svg in icons:
             expect('viewbox="0 0 64 64"' in svg.lower() and 'stroke="currentColor"' in svg, f"{page}: inconsistent emblem")
             expect("<image" not in svg and "<text" not in svg, f"{page}: embedded raster or text in emblem")

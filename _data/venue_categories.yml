@@ -3,25 +3,19 @@
 # (white text sits on it, so keep it dark enough). The legend on /publications/ lists these in order.
 - key: security
   label: Security
-  icon: fa-solid fa-shield-halved
   color: "#922E24"
 - key: ml
   label: AI / ML
-  icon: fa-solid fa-brain
   color: "#225C5A"
 - key: nlp
   label: NLP
-  icon: fa-solid fa-language
   color: "#435979"
 - key: cv
   label: Vision
-  icon: fa-solid fa-eye
   color: "#74425B"
 - key: systems
   label: Systems & Networking
-  icon: fa-solid fa-network-wired
   color: "#865422"
 - key: preprint
   label: Preprint
-  icon: fa-solid fa-file-lines
   color: "#575454"

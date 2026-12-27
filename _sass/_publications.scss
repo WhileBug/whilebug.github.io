@@ -320,41 +320,24 @@ html[data-paper-style="album"] .publications ol.bibliography {
 .paper-control {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   margin: 0.5rem 0;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 0.88rem;
+  gap: 0.45rem 1rem;
+  font-size: 0.83rem;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+  }
+}
+html:not([data-home-style="ming"]) .paper-control label + label {
+  display: none;
 }
 
 .citation,
 .citation-number {
   color: var(--global-theme-color);
-}
-
-.venue-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
-  padding: 0;
-  margin: 1rem 0 0;
-  list-style: none;
-  li {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-  i {
-    background: var(--venue-color);
-    width: 1.42rem;
-    height: 1.42rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    font-size: 0.74rem;
-    color: white;
-  }
 }
 
 // Impact links retain their organization marks.
@@ -407,4 +390,380 @@ html[data-paper-style="album"] .publications ol.bibliography {
 
 html[data-theme="dark"] .publications ol.bibliography li .links a.btn.btn-impact {
   --impact-text: var(--impact-color-dark);
+}
+
+// Ming journal: a mounted illustration, a lacquer caption and a ruled text column.
+html[data-home-style="ming"][data-paper-style="journal"] .publications ol.bibliography > li {
+  --mount: #bf904d;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 0 1.75rem;
+  margin-bottom: 1.1rem;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1rem;
+    background:
+      url("../img/home/ruyi.svg") center / 84px auto no-repeat,
+      linear-gradient(
+          90deg,
+          var(--rule),
+          var(--global-divider-color) calc(50% - 41px),
+          transparent calc(50% - 41px) calc(50% + 41px),
+          var(--global-divider-color) calc(50% + 41px),
+          var(--rule)
+        )
+        center / 100% 1px no-repeat;
+  }
+  > .row {
+    --ink: color-mix(in srgb, var(--venue-color, var(--lacquer)) 70%, var(--global-heading-color));
+    gap: 1.55rem;
+  }
+  .title {
+    color: var(--ink);
+    font: var(--paper-weight) 1.31rem/1.27 var(--paper-face);
+    letter-spacing: -0.014em;
+    text-wrap: pretty;
+  }
+  .abbr {
+    gap: 0.38rem;
+    figure {
+      position: relative;
+      border-radius: 1px;
+      padding: 0.56rem;
+      border: 1px solid var(--mount);
+      box-shadow:
+        0 3px 9px #56340013,
+        inset 0 0 0 3px #fff7e8,
+        inset 0 0 0 4px #e7d6b8;
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: 23px;
+        height: 23px;
+        background: url("../img/home/key-corner.svg") center / contain no-repeat;
+        pointer-events: none;
+      }
+      &::before {
+        top: 0;
+        left: 0;
+      }
+      &::after {
+        bottom: 0;
+        right: 0;
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .venue-tag {
+    $cut: 7px;
+    clip-path: polygon(
+      $cut 0,
+      calc(100% - $cut) 0,
+      100% $cut,
+      100% calc(100% - $cut),
+      calc(100% - $cut) 100%,
+      $cut 100%,
+      0 calc(100% - $cut),
+      0 $cut
+    );
+    color: #ffefc9;
+    background-image: linear-gradient(115deg, #220c0826, transparent 35% 65%, #220c0826);
+    border-radius: 0;
+    font-weight: 650;
+    padding: 0.46rem 0.55rem;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    text-align: center;
+    line-height: 1.12;
+    box-shadow:
+      inset 0 0 0 2px var(--venue-color),
+      inset 0 0 0 3px #f9d48e99;
+    &::before,
+    &::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: #fbd88d;
+      transform: rotate(45deg);
+      flex: none;
+    }
+    &::before {
+      margin-right: auto;
+    }
+    &::after {
+      margin-left: auto;
+    }
+  }
+  .periodical {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .author {
+    margin: 0.52rem 0 0.22rem;
+    font-size: 0.945rem;
+    > em {
+      color: var(--global-theme-color);
+      background: linear-gradient(transparent 76%, var(--global-divider-color) 76%);
+    }
+  }
+  .links a.btn,
+  .badges .cited-by {
+    --tint: var(--global-theme-color);
+    color: var(--tint);
+    border: 1px solid color-mix(in srgb, var(--tint) 29%, transparent);
+    background: color-mix(in srgb, var(--tint) 6%, var(--global-card-bg-color));
+    border-radius: 4px;
+    padding: 0.29rem 0.52rem;
+    font-size: 0.81rem;
+    margin: 0.55rem 0.16rem 0 0;
+    font-weight: 600;
+    line-height: 1.28;
+    &:is([href], [role="button"]):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--tint) 15%, var(--global-card-bg-color));
+      border-color: var(--tint);
+    }
+  }
+  .links {
+    .btn.btn-impact {
+      --tint: color-mix(in srgb, var(--impact-text) 80%, var(--global-heading-color));
+      .impact-text {
+        color: var(--tint);
+      }
+    }
+    .btn.btn-bib,
+    .btn.btn-openreview {
+      --tint: var(--leaf);
+    }
+    .btn.btn-s2,
+    .btn.btn-html,
+    .btn.btn-ieee,
+    .btn.btn-acm,
+    .btn.btn-code {
+      --tint: var(--glaze);
+    }
+    .btn.btn-dblp {
+      --tint: var(--plum);
+    }
+  }
+  .badges .cited-by {
+    --tint: var(--gold-ink);
+    background: var(--panel);
+    border-color: var(--rule);
+  }
+  .badges a:hover .cited-by {
+    border-color: var(--accent);
+  }
+  .bibtex.open {
+    margin-top: 0.75rem;
+    border-left: 3px solid var(--accent);
+    pre {
+      margin: 0;
+    }
+  }
+  @container (max-width: 650px) {
+    > .row {
+      gap: 0.85rem;
+    }
+    .title {
+      font-size: 1.18rem;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .venue-tag {
+      gap: 0.65rem;
+    }
+    .links a.btn,
+    .badges .cited-by {
+      padding: 0.37rem 0.46rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+html[data-home-style="ming"][data-paper-style="journal"][data-theme="dark"] .publications ol.bibliography > li > .row {
+  --ink: color-mix(in srgb, var(--venue-color, var(--lacquer)) 25%, var(--global-heading-color));
+}
+
+.paper-search {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  output {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+  input {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+// One shared rule for the whole index, with only the current selection underlined.
+.venue-legend {
+  --venue-color: #8d301e;
+  --legend-rule: var(--rule, var(--global-divider-color));
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-block: 1px solid var(--legend-rule);
+  li {
+    display: flex;
+    min-width: 0;
+  }
+  .venue-filter {
+    --category-ink: var(--venue-color);
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.76rem 0.22rem;
+    margin: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    width: 100%;
+    min-height: 46px;
+    font: 580 0.915rem/1.28 var(--body-font);
+    letter-spacing: -0.012em;
+    color: var(--global-text-color);
+    white-space: nowrap;
+    &:enabled {
+      cursor: pointer;
+    }
+    &:hover,
+    &:focus-visible,
+    &[aria-pressed="true"] {
+      color: var(--category-ink);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--category-ink);
+      outline-offset: -2px;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: var(--category-ink);
+      transform: scaleX(0);
+    }
+    &[aria-pressed="false"]:hover::after {
+      transform: scaleX(0.65);
+    }
+    &[aria-pressed="true"] {
+      text-shadow:
+        0.025em 0 currentColor,
+        -0.025em 0 currentColor;
+      &::after {
+        transform: scaleX(1);
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        bottom: -3px;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        transform: translateX(-50%) rotate(45deg);
+        background: var(--category-ink);
+        border: 1px solid #efc579;
+      }
+    }
+  }
+  .venue-glyph {
+    color: var(--category-ink);
+    width: 1.55rem;
+    height: 1.55rem;
+    flex: none;
+    .gilt {
+      color: var(--gilt, #ae7b33);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .venue-filter::after {
+      transition: transform 160ms ease;
+    }
+  }
+  @media (max-width: 940px) {
+    .venue-filter {
+      font-size: 0.86rem;
+      gap: 0.32rem;
+      padding-inline: 0.08rem;
+    }
+    .venue-glyph {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+  }
+  @media (max-width: 767px) {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding: 0.24rem 0;
+    gap: 0;
+    li {
+      grid-column: span 2;
+      justify-content: center;
+    }
+    .category-systems {
+      grid-column: span 4;
+    }
+    .venue-filter {
+      width: auto;
+      padding: 0.52rem 0;
+      white-space: normal;
+      text-wrap: balance;
+      &[aria-pressed="true"]::before {
+        bottom: 0;
+      }
+      &::after {
+        bottom: 2px;
+        height: 2px;
+      }
+    }
+  }
+  @media (max-width: 420px) {
+    .venue-filter {
+      font-size: 0.8rem;
+      gap: 0.22rem;
+    }
+    .venue-glyph {
+      width: 1.18rem;
+      height: 1.18rem;
+    }
+  }
+  @media (max-width: 355px) {
+    .venue-filter {
+      font-size: 0.76rem;
+      gap: 0.17rem;
+    }
+    .venue-glyph {
+      width: 1.04rem;
+      height: 1.04rem;
+    }
+  }
+}
+
+html[data-theme="dark"] .venue-legend .venue-filter {
+  --category-ink: var(--global-theme-color);
+  @supports (color: color-mix(in srgb, red, white)) {
+    --category-ink: color-mix(in srgb, var(--venue-color) 42%, #fff2dd);
+  }
+  .gilt {
+    color: var(--accent);
+  }
 }

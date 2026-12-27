@@ -1,0 +1,42 @@
+{% comment %} Two-colour line drawings for the publication categories. {% endcomment %}
+<svg
+  class="venue-glyph"
+  width="28"
+  height="28"
+  viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {% case include.key %}
+    {% when 'all' %}
+      <path d="M6 4h21v20H7a2 2 0 0 0 0 4h20M5 26V6q0-2 2-2M25 24v4M10 4v20"/>
+      <path class="gilt" d="M4 9h5m-5 5h5m-5 5h5M16 9h7m-7 4h5"/>
+    {% when 'security' %}
+      <path d="M16 3c-3 3-8 4-11 4v8c0 6 5 11 11 14 6-3 11-8 11-14V7c-3 0-8-1-11-4Z"/>
+      <path class="gilt" d="m11 15 5-5 5 5-5 5Z M16 20v3"/>
+    {% when 'ml' %}
+      <path d="m16 5 10 6v10l-10 6-10-6V11Z M6 11l10 5 10-5M16 16v11"/>
+      <g class="gilt" fill="currentColor" stroke="none">
+        <circle cx="16" cy="5" r="2.75"/><circle cx="6" cy="21" r="2.75"/><circle cx="26" cy="21" r="2.75"/><circle cx="16" cy="16" r="2.75"/>
+      </g>
+    {% when 'nlp' %}
+      <path d="M4 9q0-3 3-3h18q3 0 3 3v11q0 3-3 3h-9l-7 5v-5H7q-3 0-3-3Z"/>
+      <path class="gilt" d="M10 12h12M10 17h8"/>
+    {% when 'cv' %}
+      <path d="M2 16q14-19 28 0-14 19-28 0Z"/>
+      <circle cx="16" cy="16" r="5.7"/>
+      <path class="gilt" fill="currentColor" stroke="none" d="m16 12 1.35 2.65L20 16l-2.65 1.35L16 20l-1.35-2.65L12 16l2.65-1.35Z"/>
+    {% when 'systems' %}
+      <path class="gilt" d="M16 11v5M7 21v-5h18v5"/>
+      <rect x="11" y="4" width="10" height="7" rx="1.5"/>
+      <rect x="2.5" y="21" width="9" height="7" rx="1.5"/>
+      <rect x="20.5" y="21" width="9" height="7" rx="1.5"/>
+    {% when 'preprint' %}
+      <path d="M7 24V7a3 3 0 0 1 3-3h15a3 3 0 0 1 0 6h-3M25 4a3 3 0 0 0-3 3v18a3 3 0 0 1-3 3H7a4 4 0 0 1-4-4v-2h13v3a3 3 0 0 0 3 3"/>
+      <path class="gilt" d="M12 10h5m-5 4h6m-6 4h4"/>
+  {% endcase %}
+</svg>

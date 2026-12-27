@@ -1,0 +1,170 @@
+// Keep the ornamental headings distinct from the longer publication titles.
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+html[data-home-style="ming"] {
+  --body-font: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Lora", "Songti SC", STSong, Georgia, serif;
+  --display: var(--serif);
+  --heading-weight: 605;
+  --paper-face: var(--body-font);
+  --paper-weight: 665;
+  &[data-type="sans"] {
+    --display: "Manrope", var(--body-font);
+    --heading-weight: 720;
+    --paper-face: var(--display);
+    --paper-weight: 700;
+  }
+  &[data-type="serif"] {
+    --display: "Fraunces", var(--serif);
+    --heading-weight: 565;
+    --paper-face: var(--serif);
+    --paper-weight: 600;
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  #navbar .brand-name {
+    font-size: 1.18rem;
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.025em;
+  }
+  #navbar .nav-link {
+    font-size: 0.93rem;
+  }
+  .post-title,
+  .section-title,
+  .hero-name,
+  .research-chapter .research-heading,
+  h2.bibliography {
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.028em;
+    line-height: 1.18;
+  }
+  .hero-name {
+    font-size: clamp(3rem, 4.6vw, 4.15rem);
+    letter-spacing: -0.033em;
+    line-height: 1.12;
+    margin-bottom: 1rem;
+  }
+  .hero-block {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .home-bio p {
+    font-size: 1.055rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  .home-callout {
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    justify-content: center;
+    span {
+      text-align: center;
+    }
+    @media (max-width: 650px) {
+      font-size: 0.93rem;
+      span {
+        text-align: left;
+      }
+    }
+  }
+  .post-title {
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+  }
+  .section-title,
+  .research-chapter .research-heading {
+    font-size: 1.8rem;
+  }
+  h2.bibliography {
+    font-size: 1.9rem;
+    font-variant-numeric: lining-nums;
+  }
+  .section-more,
+  .news .table th {
+    font-size: 0.87rem;
+  }
+  .news .table td {
+    font-size: 0.98rem;
+  }
+  .research-row .research-heading {
+    font-size: 1.02rem;
+    letter-spacing: -0.016em;
+  }
+  .research-links {
+    column-gap: 0.8rem;
+  }
+  .research-links a {
+    font-size: 0.915rem;
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    gap: 0.42rem;
+  }
+  .research-topic h3 {
+    font-size: 1.08rem;
+    letter-spacing: -0.015em;
+  }
+  .research-papers,
+  .topic-summary {
+    font-size: 0.955rem;
+    line-height: 1.55;
+  }
+  @media (max-width: 860px) {
+    .hero-name {
+      font-size: 2.8rem;
+    }
+    .hero-block {
+      font-size: 0.94rem;
+    }
+    #navbar .brand-name {
+      font-size: 1.03rem;
+    }
+  }
+  @media (max-width: 650px) {
+    #navbar .brand-name {
+      font-size: 0.9rem;
+    }
+    .hero-name {
+      font-size: clamp(1.53rem, 7.5vw, 2.8rem);
+      margin-bottom: 0;
+    }
+    .home-bio p {
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+    .section-title {
+      font-size: clamp(1.08rem, 5.2vw, 1.55rem);
+    }
+    .section-more {
+      font-size: 0.76rem;
+    }
+    .research-chapter .research-heading {
+      font-size: 1.36rem;
+    }
+  }
+}

@@ -11,15 +11,36 @@
           <section class="research-topic" id="{{ topic.anchor }}">
             <div>
               {% if topics.size > 1 %}
-                <h3>{{ topic.name }}</h3>
+                <h3>
+                  {% include research_glyph.liquid topic=topic.anchor %}
+                  {{ topic.name }}
+                </h3>
               {% endif %}
-              <p>{{ topic.detail | default: topic.description }}</p>
+              <p
+                {% if topics.size == 1 %}
+                  class="topic-summary"
+                {% endif %}
+              >
+                {% if topics.size == 1 %}{% include research_glyph.liquid topic=topic.anchor %}{% endif %}
+                {{ topic.detail | default: topic.description }}
+              </p>
             </div>
             {% if topic.papers %}
               <ul class="research-papers">
                 {% for paper in topic.papers %}
                   <li>
-                    <a href="{{ paper.url }}">{{ paper.title }}</a>
+                    <a href="{{ paper.url }}">
+                      {%- if paper.title contains '] ' -%}
+                        {%- assign prefix = paper.title | split: '] ' | first | append: ']' -%}
+                        {%- assign venue_key = prefix | remove: '[' | split: '-' | first | replace: 'Arxiv', 'arXiv' -%}
+                        {%- assign category = site.data.venues[venue_key].category -%}
+                        {%- assign venue = site.data.venue_categories | where: 'key', category | first -%}
+                        <span class="research-venue" style="--venue-color: {{ venue.color | default: '#575454' }}">{{ prefix }}</span>
+                        {{ paper.title | remove_first: prefix | strip }}
+                      {%- else -%}
+                        {{ paper.title }}
+                      {%- endif -%}
+                    </a>
                   </li>
                 {% endfor %}
               </ul>

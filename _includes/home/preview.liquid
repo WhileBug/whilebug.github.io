@@ -30,18 +30,25 @@
 
     const designPicker = preview('style', 'homeStyle', designs);
     const paperPicker = preview('papers', 'paperStyle', layouts);
+    const typePicker = preview('type', 'type', ['Mixed', 'Sans', 'Serif']);
     document.addEventListener('DOMContentLoaded', () => {
       designPicker(document.querySelector('.home-preview'));
       const papers = document.querySelector('.publications');
       if (!papers) return;
-      const label = document.createElement('label');
-      label.className = 'paper-control';
-      label.textContent = 'Paper layout';
-      const select = document.createElement('select');
-      select.className = 'home-preview';
-      label.append(select);
-      papers.before(label);
-      paperPicker(select);
+      const controls = document.createElement('div');
+      controls.className = 'paper-control';
+      papers.before(controls);
+      function addPicker(text, setup) {
+        const label = document.createElement('label');
+        label.textContent = text;
+        const select = document.createElement('select');
+        select.className = 'home-preview';
+        label.append(select);
+        controls.append(label);
+        setup(select);
+      }
+      addPicker('Paper layout', paperPicker);
+      addPicker('Type', typePicker);
     });
   })();
 </script>

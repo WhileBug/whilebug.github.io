@@ -1,6 +1,13 @@
 ---
 ---
-<div class="row">
+{% assign venue = site.data.venues[entry.abbr] %}
+{% assign venue_category = site.data.venue_categories | where: 'key', venue.category | first %}
+<div
+  class="row"
+  {% if venue_category %}
+    style="--venue-color: {{ venue_category.color }}"
+  {% endif %}
+>
   {% if site.enable_publication_thumbnails %}
     <div class="col-sm-3 abbr">
       {%- if entry.abbr -%}
@@ -8,13 +15,8 @@
           "<venue> <year>" caption for the thumbnail, colored by venue
           category (_data/venues.yml -> _data/venue_categories.yml), with the venue logo.
         {% endcomment %}
-        {% assign venue = site.data.venues[entry.abbr] %}
-        {% assign venue_category = site.data.venue_categories | where: 'key', venue.category | first %}
         <span
           class="venue-tag venue-{{ venue.category | default: 'other' }}"
-          {% if venue_category %}
-            style="--venue-color: {{ venue_category.color }}"
-          {% endif %}
           title="{{ venue.name | default: entry.abbr }}{% if venue_category %} · {{ venue_category.label }}{% endif %}"
         >
           {%- if venue.icon -%}

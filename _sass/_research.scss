@@ -10,8 +10,8 @@
 }
 .research-row {
   display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
-  gap: 1.2rem;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 1rem;
   align-items: center;
   padding: 0.72rem 0;
   & + & {
@@ -49,32 +49,66 @@
     stroke-width: 1.55;
   }
 }
+.topic-glyph {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  filter: drop-shadow(0 2px 1px #492a121c);
+  color: #962e24;
+  &[data-topic="interpretable-ai-security"] {
+    color: #1d625c;
+  }
+  &[data-topic="usable-security-of-ai"] {
+    color: #324b76;
+  }
+  &[data-topic="ai-misuse-measurement"] {
+    color: #883c59;
+  }
+  &[data-topic="ai-society-security"] {
+    color: #885020;
+  }
+  &[data-topic="ai-for-security"] {
+    color: #235968;
+  }
+}
+
+.topic-summary,
+.research-topic h3,
+.research-links a {
+  display: flex;
+  gap: 0.52rem;
+  align-items: center;
+}
 .research-links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.2rem;
-  li {
-    display: flex;
-    align-items: center;
-  }
+  gap: 0.32rem 1.04rem;
   a {
-    padding-block: 0.25rem;
-    text-underline-offset: 0.2em;
-  }
-  li + li::before {
-    content: "";
-    background: var(--accent);
-    width: 4px;
-    height: 4px;
-    transform: rotate(45deg);
-    margin-left: -0.72rem;
-    margin-right: 0.47rem;
+    font-weight: 550;
+    font-size: 1rem;
+    padding-block: 0.24rem;
+    text-underline-offset: 0.24em;
+    color: var(--global-heading-color);
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+    }
   }
 }
-@container (max-width: 830px) {
+@media (prefers-reduced-motion: no-preference) {
+  .research-links a .topic-glyph {
+    transition: transform 180ms ease;
+  }
+  .research-links a:is(:hover, :focus-visible) .topic-glyph {
+    transform: translateY(-2px) rotate(-7deg);
+  }
+}
+@container (max-width: 884px) {
   .research-row {
     grid-template-columns: 1fr;
-    gap: 0.1rem;
+    gap: 0.3rem;
     .research-emblem {
       width: 44px;
       height: 44px;
@@ -85,15 +119,30 @@
     }
   }
 }
-@container (max-width: 545px) {
-  .research-links {
-    display: block;
-    li + li::before {
-      display: none;
+@container (max-width: 635px) {
+  .research-row {
+    .research-links {
+      display: block;
     }
-    a::after {
-      content: " ↗";
+    .research-links,
+    p {
+      padding-left: 1.1rem;
+    }
+    .topic-glyph {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .topic-summary {
+      align-items: flex-start;
+    }
+    .research-links a {
+      gap: 0.65rem;
+      min-height: 42px;
+    }
+    .research-links a::after {
+      content: "↗";
       font-size: 0.84em;
+      color: var(--accent);
     }
   }
 }
@@ -146,11 +195,28 @@
   }
 }
 .research-papers {
-  padding-left: 1.2rem;
-  line-height: 1.45;
+  padding-left: 0;
+  line-height: 1.4;
   margin-bottom: 0;
-  li::marker {
-    color: var(--accent);
+  list-style: none;
+  a {
+    color: var(--global-heading-color);
+    text-underline-offset: 0.22rem;
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+  .research-venue {
+    display: inline-block;
+    padding: 0.08rem 0.38rem;
+    vertical-align: 0.08em;
+    margin-right: 0.15rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #fff5db;
+    border-radius: 3px;
+    background: var(--venue-color);
+    white-space: nowrap;
   }
   li + li {
     margin-top: 0.5rem;

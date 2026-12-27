@@ -1,70 +1,67 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+  const input = document.getElementById("bibsearch");
+  const count = document.querySelector(".paper-search output");
+  const filters = document.querySelectorAll(".venue-legend button[data-category]");
+  const papers = document.querySelectorAll(".publications ol.bibliography > li");
+  let category = "";
+  let timeoutId;
 
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
-      }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
-      });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
-        }
-      });
-    }
+  const filterItems = () => {
+    clearTimeout(timeoutId);
+    const search = input.value.trim().toLowerCase();
+    const excluded = CSS.highlights
+      ? new Set(highlightSearchTerm({ search, selector: ".publications ol.bibliography > li" }))
+      : new Set(Array.from(papers).filter((paper) => !paper.textContent.toLowerCase().includes(search)));
 
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
+    let visible = 0;
+    papers.forEach((paper) => {
+      const match = !excluded.has(paper) && (!category || paper.querySelector(`.venue-${category}`));
+      paper.classList.toggle("unloaded", !match);
+      if (match) visible++;
+    });
+    if (count) count.textContent = visible === papers.length ? `${visible} papers` : `${visible} of ${papers.length} papers`;
+    filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
 
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
+    // Jekyll groups papers under a year, optionally with h3 subheadings.
+    document.querySelectorAll(".publications h2.bibliography").forEach((year) => {
+      let hasPapers = false;
+      for (let node = year.nextElementSibling; node && !node.matches("h2"); node = node.nextElementSibling) {
+        if (!node.matches("ol")) continue;
+        const empty = !node.querySelector(":scope > li:not(.unloaded)");
+        node.classList.toggle("unloaded", empty);
+        const heading = node.previousElementSibling;
+        if (heading?.matches("h3")) heading.classList.toggle("unloaded", empty);
+        if (!empty) hasPapers = true;
       }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
+      year.classList.toggle("unloaded", !hasPapers);
     });
   };
 
-  const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+  filters.forEach((button) => {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      category = category === button.dataset.category ? "" : button.dataset.category;
+      filterItems();
+    });
   });
 
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
+  const updateInputField = () => {
+    category = "";
+    const hash = window.location.hash.slice(1);
+    try {
+      input.value = decodeURIComponent(hash);
+    } catch {
+      input.value = hash;
+    }
+    filterItems();
+  };
 
-  updateInputField(); // Update filter when page loads
+  input.addEventListener("input", () => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(filterItems, 200);
+  });
+  window.addEventListener("hashchange", updateInputField);
+  updateInputField();
 });

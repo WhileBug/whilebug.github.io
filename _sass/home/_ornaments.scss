@@ -1,0 +1,176 @@
+// Enamel, fretwork and cloud motifs for the Ming design.
+html[data-home-style="ming"] {
+  --gilt: #b37e37;
+  --lacquer: #922e21;
+  --leaf: #205e58;
+  --glaze: #345277;
+  --plum: #7d3755;
+  --gold-ink: #774709;
+  --rule: color-mix(in srgb, var(--accent) 55%, transparent);
+  &[data-theme="dark"] {
+    --leaf: #92dacf;
+    --glaze: #abc9ff;
+    --plum: #efadc2;
+    --gold-ink: #ffdb94;
+  }
+  #navbar {
+    border-bottom: 1px solid var(--gilt);
+    box-shadow:
+      0 2px var(--global-bg-color),
+      0 3px var(--rule);
+  }
+  #back-to-top {
+    color: #ffe4a1;
+    background: var(--lacquer);
+    border: 1px solid #f9cf82;
+    box-shadow:
+      0 0 0 1px var(--gilt),
+      0 3px 8px #48220940;
+    display: grid;
+    place-items: center;
+    svg {
+      margin: 0;
+    }
+    &.hidden {
+      pointer-events: none;
+    }
+    &:hover {
+      background: #195d55;
+    }
+    @media (max-width: 1040px) {
+      right: 0;
+      width: 24px;
+      border-radius: 7px 0 0 7px;
+      svg {
+        width: 23px;
+        height: 23px;
+      }
+    }
+  }
+  .hero-photo {
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: -10%;
+      background: url("../img/home/roundel.svg") center / contain no-repeat;
+    }
+    img {
+      box-shadow: 0 8px 26px #472b2045;
+      border: 3px solid var(--global-bg-color);
+    }
+  }
+  .hero-links a {
+    color: #ffedc4;
+    background: var(--lacquer);
+    border: 1px solid #ffd590;
+    box-shadow:
+      0 0 0 1px var(--gilt),
+      inset 0 0 0 2px var(--lacquer),
+      inset 0 0 0 3px #ebc07888,
+      0 3px 5px #5c270c25;
+    &:hover,
+    &:focus-visible {
+      background: #155650;
+      color: white;
+      box-shadow:
+        0 0 0 1px var(--gilt),
+        inset 0 0 0 2px #155650,
+        inset 0 0 0 3px #ebc07888;
+    }
+  }
+  .home-callout {
+    position: relative;
+    padding: 1.05rem 1.55rem;
+    border: 1px solid var(--rule);
+    background: linear-gradient(110deg, var(--panel), var(--global-card-bg-color), var(--panel));
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 31px;
+      height: 31px;
+      background: url("../img/home/key-corner.svg") center / contain no-repeat;
+    }
+    &::before {
+      top: 3px;
+      left: 3px;
+    }
+    &::after {
+      bottom: 3px;
+      right: 3px;
+      transform: rotate(180deg);
+    }
+  }
+  .section-head,
+  .research-chapter .research-heading,
+  h2.bibliography {
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1.35rem;
+      background:
+        url("../img/home/ruyi.svg") left center / 110px auto no-repeat,
+        linear-gradient(var(--rule), var(--rule)) left 110px center / calc(100% - 110px) 1px no-repeat;
+    }
+  }
+  .section-head {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0.35rem;
+    .section-more {
+      order: 1;
+    }
+  }
+  .section-title .home-icon {
+    background: var(--lacquer);
+    width: 2.28rem;
+    height: 2.28rem;
+    padding: 0.43rem;
+    color: #ffe5a9;
+    box-shadow:
+      inset 0 0 0 2px var(--lacquer),
+      inset 0 0 0 3px #f2c783,
+      0 2px 3px #46200424;
+    border-radius: 25% 16% 25% 16%;
+  }
+  .research-row {
+    padding-block: 0.85rem;
+  }
+  .research-emblem {
+    background: radial-gradient(circle closest-side, var(--global-card-bg-color) 70%, var(--panel) 86%, transparent 87%);
+  }
+  .research-papers li a {
+    font-weight: 500;
+  }
+  .research-topic h3 {
+    color: var(--global-heading-color);
+  }
+  .bibsearch-form-input {
+    border-radius: 4px;
+    background-color: var(--global-card-bg-color);
+    border-color: var(--rule);
+    &:focus {
+      box-shadow: 0 0 0 3px var(--global-divider-color);
+    }
+  }
+  @media (max-width: 650px) {
+    .section-head,
+    .research-chapter .research-heading {
+      &::after {
+        display: none;
+      }
+    }
+    .section-title .home-icon {
+      width: 1.85rem;
+      height: 1.85rem;
+      padding: 0.36rem;
+    }
+    .hero-photo::after {
+      inset: -9%;
+    }
+    .home-callout {
+      padding: 1.1rem;
+    }
+  }
+}
