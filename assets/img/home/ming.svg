@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 390">
+  <defs>
+    <linearGradient id="day" x2=".3" y2="1">
+      <stop stop-color="#d55737"/><stop offset="1" stop-color="#e99a64"/>
+    </linearGradient>
+    <linearGradient id="mount" x2="0" y2="1">
+      <stop stop-color="#9d9372"/><stop offset=".94" stop-color="#f2dfb9" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="tiles" x2="0" y2="1">
+      <stop stop-color="#b57428"/><stop offset=".28" stop-color="#eab660"/><stop offset="1" stop-color="#be742b"/>
+    </linearGradient>
+    <pattern id="lattice" width="7" height="9" patternUnits="userSpaceOnUse">
+      <rect width="7" height="9" fill="#62322b"/>
+      <path d="M0 0h7v9H0zM3.5 0v9" stroke="#c48354" stroke-width=".95" fill="none"/>
+    </pattern>
+    <pattern id="beam" width="21" height="12" patternUnits="userSpaceOnUse">
+      <rect width="21" height="12" fill="#305851"/>
+      <path d="m0 6 10-4 11 4-11 4Z" fill="#5d8a76" stroke="#ddbd78"/>
+      <circle cx="10" cy="6" r="1.6" fill="#f3cb7c"/>
+    </pattern>
+    <pattern id="balustrade" width="18" height="22" patternUnits="userSpaceOnUse">
+      <rect y="6" width="18" height="14" fill="#bc9e79"/>
+      <path d="M0 7h18M0 19h18M9 3v16" stroke="#fff3d5" stroke-width="3"/>
+      <path d="m2 13 7-3 7 3-7 3Z" fill="#f2ddb1"/>
+      <circle cx="9" cy="3" r="2.6" fill="#f8edcd"/>
+    </pattern>
+    <g id="cloud" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 29c23 7 30-14 54-8-6-9 4-19 15-15 8-15 33-12 35 5 18-4 25 11 15 18 34-5 33 18 73 5-37 25-54-2-82 6-21 6-31-3-43-9-20-10-39 13-67-2Z"/>
+      <path d="M54 21c6 9 22 4 17-4-4-5-11 2-6 4m39-10c2 13-16 19-20 7-3-9 9-10 9-5m26 16c-9 7-16 1-12-4m-34 2c22 1 23 12 38 8" stroke="currentColor" fill="none"/>
+    </g>
+    <g id="roof">
+      <path d="M-165 47Q-111 64 0 63T165 47L129 74H-129Z" fill="#522d22"/>
+      <path d="M-142 58Q0 75 142 58" fill="none" stroke="#cca565" stroke-width="6" stroke-dasharray="3 4"/>
+      <path d="M-165 45Q-104 47-72 0H72Q104 47 165 45Q140 60 0 60T-165 45Z" fill="url(#tiles)" stroke="#864b21" stroke-width="2"/>
+      <g id="hip">
+        <path d="M0 1v57M12 1l5 57M24 1l10 57M36 1l15 56M48 1l21 55M60 1l26 54M72 1l32 53m-24-42 43 41M95 26l45 24" fill="none" stroke="#905124" stroke-width="2" opacity=".54"/>
+        <path d="M0 0h72q4-12 15-11-7 2-6 12 34 51 86 38-4 9-15 9-52-3-79-43H0Z" fill="#e5a748" stroke="#875129" stroke-width="1.5"/>
+        <path d="M98 19q6 3 5-5l5 12m4 2q6 2 5-5l4 10m4 0q6 2 6-5l4 9m4 0q6 2 6-5l4 7" fill="#aa6c2d" stroke="#a86725" stroke-width="1.6"/>
+        <path d="M0 57q128 0 165-13M0 2h72q23 41 89 43" stroke="#ffe09a" stroke-width="2.5" fill="none"/>
+        <path d="M152 55v10" stroke="#ab6e2c"/><path d="M148 69q3-13 8 0Z" fill="#aa4826"/>
+      </g>
+      <use xlink:href="#hip" transform="scale(-1 1)"/>
+      <path d="M-129 65H129V77H-129Z" fill="url(#beam)"/>
+      <path d="M-128 77H128" stroke="#eab972" stroke-width="2"/>
+    </g>
+    <g id="hall">
+      <path d="M-123 74H123V155H-123Z" fill="#8b2d23"/>
+      <path d="M-121 82h242v47h-242Z" fill="url(#lattice)"/>
+      <g id="pillars">
+        <path d="M-7 78H7V144H-7Z" fill="#7d2820"/>
+        <path d="M-5 79H3V144H-5Z" fill="#b8432e"/>
+        <path d="M-7 82H7M-7 139H7" stroke="#e7b866" stroke-width="3"/>
+        <path d="M-10 137H10V144H-10Z" fill="#dbcaad"/>
+      </g>
+      <use xlink:href="#pillars" x="-120"/><use xlink:href="#pillars" x="-80"/><use xlink:href="#pillars" x="-40"/>
+      <use xlink:href="#pillars" x="120"/><use xlink:href="#pillars" x="80"/><use xlink:href="#pillars" x="40"/>
+      <use xlink:href="#roof"/>
+      <path d="M-23 68h46v14h-46z" fill="#1b403c" stroke="#edc279" stroke-width="2"/>
+      <path d="M-15 75h8m14 0h8m-19 0 4-3 4 3-4 3Z" fill="#efc779" stroke="#efc779" stroke-width="1.5"/>
+    </g>
+    <g id="tower">
+      <use xlink:href="#hall" transform="scale(.76 .82)"/>
+      <use xlink:href="#hall" transform="translate(0 75) scale(1 .89)"/>
+      <rect x="-153" y="184" width="306" height="19" fill="url(#balustrade)"/>
+      <path d="M-157 201h314v4h-314Z" fill="#977043"/>
+      <path d="M-158 206h316v5h-316Z" fill="#fbe3b6"/>
+      <path d="M-152 211h304l11 81h-326Z" fill="#a04430"/>
+      <path d="M-152 211h304v6h-304Z" fill="#793325"/>
+      <g id="gate">
+        <path d="M-20 292v-43a20 20 0 0 1 40 0v43Z" fill="#532c26" stroke="#df9860" stroke-width="3"/>
+        <path d="M-13 292v-40a13 13 0 0 1 26 0v40Z" fill="#392a22"/>
+      </g>
+      <use xlink:href="#gate" x="-83"/><use xlink:href="#gate" x="83"/>
+    </g>
+    <g id="knoll">
+      <path d="M0 288v-57l28-25 16-4 33-35 13-6 16-23 9 4 9 17 9 4 14 19 9-4 17 9 22 26 11 2 21-13 36 23 11 15 27 5 43 40Z"/>
+      <path d="m28 260 74-111-12 45 15-9-25 32 6-19Zm66-10 23-72-2 28 13-8Z" fill="#f6ecdb" opacity=".52"/>
+    </g>
+    <g id="pines">
+      <path d="M-46 18q-10-12 7-13-4-13 13-12-10-5 4-10-4-8 8-6-1-8 12-9 10-6 20 2 11-3 15 5 15 0 12 10-9 8-22 5l-2 7Q43-6 38 6q21-1 18 13Z"/>
+      <path d="m-5 60 6-31-28-22 27 14 8-46 2 26 22-16L9 8 6 33l31-27L5 41l2 19Z"/>
+    </g>
+  </defs>
+  <!-- Sun, moon and gilt clouds -->
+  <circle cx="379" cy="114" r="74" fill="url(#day)"/>
+  <circle cx="586" cy="105" r="58" fill="#fffdf1" stroke="#e5cc92"/>
+  <g fill="#e2bd72" stroke="#ac772f" stroke-width="1.5" color="#ac772f">
+    <use xlink:href="#cloud" transform="translate(467 59) scale(1.15 .92) rotate(-7)"/>
+    <use xlink:href="#cloud" transform="translate(178 112) scale(1.03 .85)"/>
+    <use xlink:href="#cloud" transform="translate(691 164) scale(-.81 .69)"/>
+  </g>
+  <path d="M96 169q98-13 245 0Zm203-77 89-3 65 4Zm193 39 181-5-93 7Z" fill="#fff8dd" opacity=".75"/>
+  <g fill="url(#mount)">
+    <use xlink:href="#knoll" transform="translate(35 25)"/>
+    <use xlink:href="#knoll" transform="translate(792 -17) scale(-1 1.08)"/>
+    <use xlink:href="#knoll" transform="translate(343 82) scale(-.9 .9)"/>
+  </g>
+  <g fill="#a99b70" opacity=".64">
+    <use xlink:href="#pines" transform="translate(151 271) scale(.8)"/>
+    <use xlink:href="#pines" transform="translate(230 248)"/>
+    <use xlink:href="#pines" transform="translate(687 228) scale(1.2)"/>
+  </g>
+  <g opacity=".64">
+    <use xlink:href="#tower" transform="translate(195 253) scale(.46)"/>
+    <use xlink:href="#tower" transform="translate(689 239) scale(.55)"/>
+  </g>
+  <path d="M162 329h558v61H162Z" fill="#994234"/>
+  <path d="M162 322h558v8H162Z" fill="#bd8a42"/>
+  <path d="M165 335h555" stroke="#eecc86" stroke-width="4"/>
+  <use xlink:href="#tower" transform="translate(451 128) scale(.95 .96)"/>
+  <g fill="#66725a">
+    <use xlink:href="#pines" transform="translate(137 344) scale(1.55)"/>
+    <use xlink:href="#pines" transform="translate(258 322) scale(1.39)"/>
+    <use xlink:href="#pines" transform="translate(646 307) scale(1.59)"/>
+    <use xlink:href="#pines" transform="translate(717 285) scale(-1.37 1.37)"/>
+  </g>
+  <g fill="#354e42">
+    <use xlink:href="#pines" transform="translate(185 353) scale(-1.2 1.3)"/>
+    <use xlink:href="#pines" transform="translate(289 379) scale(1.32)"/>
+    <use xlink:href="#pines" transform="translate(694 358) scale(-1.71 1.7)"/>
+    <use xlink:href="#pines" transform="translate(595 384) scale(1.3)"/>
+  </g>
+  <g fill="#f6e5bd" stroke="#c99852" stroke-width="1.5" color="#c99852">
+    <use xlink:href="#cloud" transform="translate(27 341) scale(1.72 1.14)"/>
+    <use xlink:href="#cloud" transform="translate(725 347) scale(-1.34 1)"/>
+  </g>
+</svg>

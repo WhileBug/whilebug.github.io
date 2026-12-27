@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-research",
           title: "Research",
-          description: "Our research spans six key areas in AI security.",
+          description: "I study how to protect AI users, how AI misuse affects society, and how AI can strengthen cybersecurity.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/research/";
