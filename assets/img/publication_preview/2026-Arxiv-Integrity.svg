@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img" aria-label="Intent-to-execution integrity">
+  <path fill="#fffaf0" d="M0 0h400v210H0z"/>
+  <g fill="none" stroke="#b48441" stroke-width="3">
+    <path d="M91 90h218M112 81l9 9-9 9m163-18 9 9-9 9"/>
+    <circle cx="58" cy="90" r="34" fill="#f7e6d4"/>
+    <circle cx="342" cy="90" r="34" fill="#dcece8"/>
+    <path d="M200 24q19 18 54 22v34q0 48-54 71-54-23-54-71V46q35-4 54-22Z" fill="#174d4a"/>
+    <path d="M200 35q18 15 44 19v27q0 39-44 59-44-20-44-59V54q26-4 44-19Z" stroke="#f9d293" stroke-width="2"/>
+    <g stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m177 87 15 15 31-35" stroke="#fff4d6"/>
+      <path d="M42 107q16-26 32 0" stroke="#962f23"/>
+      <circle cx="58" cy="80" r="8" stroke="#962f23"/>
+      <path d="m327 80 10 10-10 10m16 2h13" stroke="#174d4a"/>
+    </g>
+  </g>
+  <g fill="#452e25" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22">
+    <text x="58" y="182">Intent</text><text x="200" y="182">Integrity</text><text x="342" y="182">Execution</text>
+  </g>
+</svg>

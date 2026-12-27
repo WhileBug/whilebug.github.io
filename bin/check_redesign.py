@@ -273,6 +273,8 @@ def check_sections():
     expect(shown_logos == logos, f"experience shows {shown_logos} logos, cv.yml has {logos}")
     open_ended = cv_field_count("Experience", "start_date") - cv_field_count("Experience", "end_date")
     expect(exp.count("Present") == open_ended, f"expected {open_ended} 'Present' end dates in experience")
+    expect(exp.count('class="cv-org-name org-') == jobs, "missing organization colors in Experience")
+    expect(home_section(html, "awards").count('class="cv-org-name org-') == award_entries, "missing award organization colors")
 
 
 def check_pubs():
@@ -286,8 +288,15 @@ def check_pubs():
     if searchable:
         expect(re.findall(r'data-category="([^"]*)"', legend) == expected, "venue filters differ from category data")
     expect(re.search(r'main\.css\?v=\d+"', html) is not None, "main stylesheet missing build timestamp")
+    for page in (
+        "index.html", "publications/index.html", "research/index.html",
+        "news/index.html", "news/2025-naacl_papers/index.html", "assets/js/search-data.js",
+    ):
+        expect(not re.search(r"cve[-_ ]?bench|2025\.naacl-long\.212", read_site(page), re.I), f"{page}: archived CVE-Bench reference is visible")
     titles = html.count('<div class="title">')
     expect(titles == bib_entries(), f"publications page shows {titles} papers, papers.bib has {bib_entries()}")
+    pib = between(html, 'id="wang2024pibbench"', "</li>")
+    expect("openreview.net/forum?id=MsRdq0ePTR" in pib and "arxiv" not in pib.lower(), "PIB-Bench should only cite OpenReview")
     awards = html.count('class="award-line"')
     award_entries = bib_count(r"^\s*award\s*=")
     expect(awards == award_entries, f"publications page shows {awards} award lines, papers.bib has {award_entries}")
@@ -324,12 +333,12 @@ def check_research():
     article = between(read_site("research/index.html"), "<article", "</article>")
     home = home_section(read_site("index.html"), "research")
     groups = re.findall(r"^- key: (\S+)", read_src("_data/research_groups.yml"), re.M)
-    expect(groups == ["users", "society", "defense"], f"unexpected research groups {groups}")
+    anchors = research_area_anchors()
+    expect(groups == ["users", "society"], f"unexpected research groups {groups}")
     for page, block in (("home", home), ("research", article)):
         icons = re.findall(r'<svg class="research-emblem".*?</svg>', block, re.S)
         expect(len(icons) == len(groups) == len(set(icons)), f"{page}: expected one distinct emblem per group")
         topics = re.findall(r'<svg class="topic-glyph" data-topic="([^"]+)".*?>(.*?)</svg>', block, re.S)
-        anchors = re.findall(r"^  anchor: (\S+)", read_src("_data/research_areas.yml"), re.M)
         expect([key for key, _ in topics] == anchors, f"{page}: topic icons out of order or missing")
         expect(len({shape for _, shape in topics}) == len(anchors), f"{page}: duplicate topic artwork")
         for svg in icons:
@@ -338,18 +347,34 @@ def check_research():
     expect(re.findall(r'<div class="research-chapter" id="(.*?)">', article) == groups, "incorrect chapter order")
     chapters = article.split('<div class="research-chapter"')[1:]
     rows = home.split('<li class="research-row">')[1:]
-    expect(len(rows) == len(chapters) == 3, "wrong number of research groups")
+    expect(len(rows) == len(chapters) == len(groups), "wrong number of research groups")
     entries = read_src("_data/research_areas.yml").split("- name: ")[1:]
-    for key, count, chapter, row in zip(groups, (3, 2, 1), chapters, rows):
+    papers = {}
+    for record in re.split(r"^@\w+\{\s*", read_src("_bibliography/papers.bib"), flags=re.M)[1:]:
+        fields = dict(re.findall(r"^\s*(\w+)\s*=\s*\{([^{}]+)\}", record, re.M))
+        if "research" not in fields:
+            continue
+        paper_key = record.split(",", 1)[0]
+        expect(fields["research"] in anchors, f"unknown topic for {paper_key}")
+        links = {fields.get("html"), fields.get("pdf")}
+        if "arxiv" in fields:
+            links.add("https://arxiv.org/abs/" + fields["arxiv"])
+        if "openreview" in fields:
+            links.add("https://openreview.net/forum?id=" + fields["openreview"])
+        papers[paper_key] = (fields["research"], fields["year"], links)
+    for key, count, chapter, row in zip(groups, (3, 2), chapters, rows):
         topics = [entry for entry in entries if f"group: {key}\n" in entry]
         expect(len(topics) == count, f"{key}: expected {count} topics")
         for topic in topics:
             anchor = re.search(r"^\s*anchor: (\S+)", topic, re.M).group(1)
             expect(f'/research/#{anchor}"' in row, f"missing link to {anchor} in {key}")
             section = between(chapter, f'id="{anchor}"', "</section>")
-            expected = re.findall(r"^\s+url: (\S+)", topic, re.M)
-            shown = re.findall(r'href="([^"]+)"', section)
-            expect(shown == expected, f"research paper links differ for {anchor}")
+            expected = [k for k, (topic_id, _, _) in papers.items() if topic_id == anchor]
+            expected.sort(key=lambda k: papers[k][1], reverse=True)
+            shown = re.findall(r'href="([^"]+)"\s+data-paper="([^"]+)"', section)
+            expect(expected and [k for _, k in shown] == expected, f"research paper list differs for {anchor}")
+            for url, k in shown:
+                expect(k in papers and url in papers[k][2], f"wrong research paper link for {k}")
 
 
 def check_favicon():

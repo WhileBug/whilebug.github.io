@@ -1,0 +1,33 @@
+---
+---
+{% assign venue = site.data.venues[entry.abbr] %}
+{% assign category = site.data.venue_categories | where: 'key', venue.category | first %}
+{% if entry.html contains 'aclanthology.org' %}
+  {% assign paper_url = entry.html %}
+{% elsif entry.arxiv %}
+  {% assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+{% elsif entry.openreview %}
+  {% assign paper_url = entry.openreview | prepend: 'https://openreview.net/forum?id=' %}
+{% else %}
+  {% assign paper_url = entry.html | default: entry.pdf %}
+{% endif %}
+<a
+  class="research-paper"
+  href="{{ paper_url }}"
+  data-paper="{{ entry.key }}"
+  data-source="{{ entry.abbr }}"
+  style="--venue-color: {{ category.color }}"
+>
+  <span class="paper-meta">
+    <span class="research-venue">
+      {% if venue.icon %}<img src="{{ venue.icon | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">{% endif %}
+      {{ entry.abbr }}
+      {{ entry.year }}
+    </span>
+    <span class="paper-focus">{{ entry.research_focus }}</span>
+    <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+      <path d="M4 16 16 4M5 4h11v11"/>
+    </svg>
+  </span>
+  <span class="research-paper-title">{{ entry.title }}</span>
+</a>

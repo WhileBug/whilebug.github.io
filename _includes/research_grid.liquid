@@ -1,3 +1,11 @@
+<nav class="research-contents" aria-label="Research areas">
+  {% for group in site.data.research_groups %}
+    <a href="#{{ group.key }}"
+      ><span aria-hidden="true">0{{ forloop.index }}</span>{{ group.name -}}
+    </a>
+  {% endfor %}
+</nav>
+
 <div class="research-chapters">
   {% for group in site.data.research_groups %}
     {% assign topics = site.data.research_areas | where: 'group', group.key %}
@@ -6,48 +14,33 @@
         {% include research_emblem.liquid key=group.key %}
         {{ group.name }}
       </h2>
-      <div>
-        {% for topic in topics %}
-          <section class="research-topic" id="{{ topic.anchor }}">
-            <div>
-              {% if topics.size > 1 %}
-                <h3>
-                  {% include research_glyph.liquid topic=topic.anchor %}
-                  {{ topic.name }}
-                </h3>
-              {% endif %}
-              <p
-                {% if topics.size == 1 %}
-                  class="topic-summary"
-                {% endif %}
-              >
-                {% if topics.size == 1 %}{% include research_glyph.liquid topic=topic.anchor %}{% endif %}
-                {{ topic.detail | default: topic.description }}
-              </p>
-            </div>
-            {% if topic.papers %}
-              <ul class="research-papers">
-                {% for paper in topic.papers %}
-                  <li>
-                    <a href="{{ paper.url }}">
-                      {%- if paper.title contains '] ' -%}
-                        {%- assign prefix = paper.title | split: '] ' | first | append: ']' -%}
-                        {%- assign venue_key = prefix | remove: '[' | split: '-' | first | replace: 'Arxiv', 'arXiv' -%}
-                        {%- assign category = site.data.venues[venue_key].category -%}
-                        {%- assign venue = site.data.venue_categories | where: 'key', category | first -%}
-                        <span class="research-venue" style="--venue-color: {{ venue.color | default: '#575454' }}">{{ prefix }}</span>
-                        {{ paper.title | remove_first: prefix | strip }}
-                      {%- else -%}
-                        {{ paper.title }}
-                      {%- endif -%}
-                    </a>
-                  </li>
-                {% endfor %}
-              </ul>
+      {% for topic in topics %}
+        <section class="research-topic" id="{{ topic.anchor }}">
+          {% if topics.size > 1 %}
+            <h3>
+              {% include research_glyph.liquid topic=topic.anchor %}
+              {{ topic.name }}
+              {% capture count %}{% bibliography_count --query @*[research={{topic.anchor}}] %}{% endcapture %}
+              <span class="topic-count">
+                {{- count }}
+                {% if count == '1' %}paper{% else %}papers{% endif -%}
+              </span>
+            </h3>
+          {% endif %}
+          <p
+            {% if topics.size == 1 %}
+              class="topic-summary"
             {% endif %}
-          </section>
-        {% endfor %}
-      </div>
+          >
+            {% if topics.size == 1 %}{% include research_glyph.liquid topic=topic.anchor %}{% endif %}
+            {{ topic.detail | default: topic.description }}
+          </p>
+          <div class="research-papers">
+            {% bibliography --group_by none --template research_paper --query @*[research={{topic.anchor}}] %}
+          </div>
+        </section>
+      {% endfor %}
     </div>
   {% endfor %}
 </div>
+<a class="research-all" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>

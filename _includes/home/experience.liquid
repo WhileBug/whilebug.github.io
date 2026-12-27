@@ -5,7 +5,7 @@
         {%- if job.logo -%}
           <img class="org-logo" src="{{ job.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">
         {%- endif -%}
-        <span class="job-role">{{ job.position }}</span> <span class="job-at">@</span> {{ job.company }}
+        <span class="job-role">{{ job.position }}</span> <span class="job-at">@</span> {% include home/org_name.liquid org=job text=job.company %}
       </span>
       <span class="item-date">
         {{- job.start_date | date: '%b %Y' }} &ndash;

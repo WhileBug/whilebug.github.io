@@ -1,0 +1,2 @@
+{%- assign org_slug = include.org.brand | default: include.org.logo | split: '/' | last | split: '.' | first | slugify -%}
+<span class="cv-org-name org-{{ org_slug }}">{{ include.text }}</span>

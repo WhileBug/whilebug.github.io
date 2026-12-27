@@ -6,7 +6,14 @@
         {% for line in block.lines %}
           <span>
             {% if line.url -%}
-              <a href="{{ line.url }}">{{ line.text }}</a>
+              <a
+                href="{{ line.url }}"
+                {% if line.brand %}
+                  class="cv-org-name org-{{ line.brand }}"
+                {% endif %}
+              >
+                {{- line.text -}}
+              </a>
             {%- else -%}
               {{- line.text -}}
             {%- endif %}

@@ -14,3 +14,4 @@ Gemfile.lock
 node_modules/
 vendor
 /former_website/
+/_bibliography/archive/

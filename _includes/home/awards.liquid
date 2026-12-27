@@ -6,7 +6,7 @@
           <img class="org-logo" src="{{ award.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">
         {%- endif -%}
         <strong>{{ award.title }}</strong>
-        {%- if award.awarder %}, {{ award.awarder }}{% endif %}.
+        {%- if award.awarder %}, {% include home/org_name.liquid org=award text=award.awarder %}{% endif %}.
       </span>
       <span class="item-date">{{ award.date }}</span>
     </li>

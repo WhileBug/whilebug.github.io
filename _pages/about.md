@@ -9,12 +9,15 @@ profile:
     - lines:
         - text: Ph.D. Student
         - text: Department of Computer Science
+          brand: ucla
           url: https://www.cs.ucla.edu/
         - text: University of California, Los Angeles
+          brand: ucla
           url: https://www.ucla.edu/
     - lines:
         - text: "Advisor: Prof. Yuan Tian"
         - text: UCLA Security Lab
+          brand: ucla
           url: https://ucla-sec.com/
 
 # Highlighted line under the bio; delete to hide it.
@@ -41,7 +44,7 @@ research_areas:
   enabled: true # compact list of _data/research_areas.yml, linking to /research/
 ---
 
-I'm Peiran Wang (王沛然 in Chinese, you can speak as "Pay-than, Wang"), a CS PhD student in UCLA<img class="org-icon" src="{{ '/assets/img/badges/UCLA.png' | relative_url }}" alt="">.
+I'm Peiran Wang (王沛然 in Chinese, you can speak as "Pay-than, Wang"), a CS PhD student in <span class="cv-org-name org-ucla">UCLA</span><img class="org-icon" src="{{ '/assets/img/badges/UCLA.png' | relative_url }}" alt="">.
 I am currently interested in general AI Security (including LLM security, privacy, etc. Especially system security for LLM recently), Machine Learning System (MLSys), usable security, fraud detection and program analysis, etc.
-I graduated from Sichuan University<img class="org-icon" src="{{ '/assets/img/badges/SCU.png' | relative_url }}" alt=""> in Cybersecurity Talented Class in 2022 (18/172). During my undergraduate, I got National Scholarship (3/172), and got GPA of 3.92 (rank 2/172).
-I'm currently a CS PhD student in UCLA, under the supervision of Prof. Yuan Tian.
+I graduated from <span class="cv-org-name org-scu">Sichuan University</span><img class="org-icon" src="{{ '/assets/img/badges/SCU.png' | relative_url }}" alt=""> in Cybersecurity Talented Class in 2022 (18/172). During my undergraduate, I got National Scholarship (3/172), and got GPA of 3.92 (rank 2/172).
+I'm currently a CS PhD student in <span class="cv-org-name org-ucla">UCLA</span>, under the supervision of Prof. Yuan Tian.

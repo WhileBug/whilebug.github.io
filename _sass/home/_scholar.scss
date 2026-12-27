@@ -216,3 +216,23 @@ html[data-home-style="ming"] {
     }
   }
 }
+
+// Keep the CV's brand gradients legible over both paintings.
+.home .cv-org-name,
+.post .news .cv-org-name {
+  font-weight: 675;
+  background-image: linear-gradient(90deg, #130f0b24, #130f0b52), var(--org-gradient);
+  html[data-theme="dark"] & {
+    background-image: linear-gradient(#fff7dc2e, #fff7dc2e), var(--org-gradient);
+  }
+  @media print, (forced-colors: active) {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: inherit;
+  }
+}
+.home .hero-block a.cv-org-name:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}

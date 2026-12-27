@@ -334,6 +334,8 @@ filtered_bibtex_keywords:
     pmid,
     poster,
     preview,
+    research,
+    research_focus,
     selected,
     semantic_scholar,
     slides,

@@ -120,3 +120,8 @@ arXiv:
   category: preprint
   icon: venues/arxiv.png
   publisher: venues/arxiv.png
+OpenReview:
+  name: OpenReview
+  category: preprint
+  icon: venues/openreview.png
+  publisher: venues/openreview.png

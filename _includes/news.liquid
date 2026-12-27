@@ -48,7 +48,7 @@
                 {% endif %}
                 {% for brand in site.data.news_logos %}
                   {% if news_text contains brand.term %}
-                    {% capture brand_html %}<img class="news-logo" src="{{ brand.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">{{ brand.term }}{% endcapture %}
+                    {% capture brand_html %}<img class="news-logo" src="{{ brand.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">{% if brand.logo contains 'badges/' %}{% include home/org_name.liquid org=brand text=brand.term %}{% else %}{{ brand.term }}{% endif %}{% endcapture %}
                     {% assign news_text = news_text | replace_first: brand.term, brand_html %}
                   {% endif %}
                 {% endfor %}
