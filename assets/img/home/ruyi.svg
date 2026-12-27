@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 24" fill="none" stroke="#b17b36" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+  <g id="cloud">
+    <path d="M1 12h29c4 0 6-2 9-5 5-5 12-4 15 1 4-2 9-1 13 4-4 5-9 6-13 4-3 5-10 6-15 1-4-4-6-5-9-5"/>
+    <path d="M19 8h12c6 0 6-6 13-6M19 16h12c6 0 6 6 13 6M38 12h9c5 0 3-6 0-5-2 0-2 2-1 2m1 3c5 0 3 6 0 5-2 0-2-2-1-2"/>
+    <path d="M51 12q5-4 11 0-6 4-11 0Z" fill="#ca8a32" stroke="none"/>
+    <path d="m10 12 4-2 4 2-4 2Z" fill="#ad4b28"/>
+  </g>
+  <use href="#cloud" transform="translate(148 0) scale(-1 1)"/>
+  <path d="M74 2q2 6 8 10-6 4-8 10-2-6-8-10 6-4 8-10Z" fill="#9c3724" stroke="#e2b969"/>
+  <path d="m74 9 2 3-2 3-2-3Z" fill="#ffe5a0" stroke="none"/>
+</svg>
