@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-research",
           title: "Research",
-          description: "I study how to protect AI users, how AI misuse affects society, and how AI can strengthen cybersecurity.",
+          description: "I study how to protect AI users and how AI misuse affects society.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/research/";
@@ -53,8 +53,8 @@ ninja.data = [{
           section: "News",},{id: "news-finished-the-research-internship-in-bytedance",
           title: 'Finished the research internship in ByteDance.',
           description: "",
-          section: "News",},{id: "news-cve-bench-is-accepted-to-the-naacl-2025-main-conference-and-repd-to-findings-of-naacl-2025",
-          title: 'CVE-Bench is accepted to the NAACL 2025 main conference, and RePD to Findings...',
+          section: "News",},{id: "news-repd-is-accepted-to-findings-of-naacl-2025",
+          title: 'RePD is accepted to Findings of NAACL 2025!',
           description: "",
           section: "News",},{id: "news-got-phd-offer-from-cs-ucla",
           title: 'Got PhD offer from CS@UCLA!',

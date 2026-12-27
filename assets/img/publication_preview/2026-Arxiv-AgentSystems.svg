@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img" aria-label="Single-agent and multi-agent systems">
+  <defs>
+    <g id="agent" stroke="currentColor" stroke-width="4" fill="#fffaf0" stroke-linecap="round">
+      <rect x="-30" y="-21" width="60" height="46" rx="12"/>
+      <path d="M0-22v-9m-13 26v7m26-7v7M-6 13H6"/>
+      <circle cy="-32" r="3"/>
+    </g>
+  </defs>
+  <path fill="#fffaf0" d="M0 0h400v210H0z"/>
+  <path stroke="#d3a566" stroke-dasharray="4 5" stroke-width="2" d="M188 20v170"/>
+  <circle cx="95" cy="88" r="62" fill="#f6e9e3" stroke="#b48441" stroke-width="2"/>
+  <use href="#agent" transform="translate(95 93) scale(1.35)" color="#952e23"/>
+  <path d="M295 50l-62 76h124Z" fill="#e5eee6" stroke="#b48441" stroke-width="4"/>
+  <use href="#agent" transform="translate(295 54)" color="#205957"/>
+  <use href="#agent" transform="translate(233 126) scale(.9)" color="#205957"/>
+  <use href="#agent" transform="translate(357 126) scale(.9)" color="#205957"/>
+  <g fill="#452e25" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22">
+    <text x="95" y="186">Single agent</text><text x="295" y="186">Multiple agents</text>
+  </g>
+</svg>
