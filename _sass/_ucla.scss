@@ -2,11 +2,27 @@
  * UCLA redesign: fonts, heading colors, and styles shared across pages
  ******************************************************************************/
 
-// One family everywhere, as on yrbding.github.io
-$font-lato: "Lato", Verdana, Helvetica, sans-serif;
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --body-font: "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: "Cormorant Garamond", "Songti SC", STSong, Georgia, serif;
+}
 
 body {
-  font-family: $font-lato;
+  font-family: var(--body-font);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -19,7 +35,7 @@ h4,
 h5,
 h6,
 .post-title {
-  font-family: $font-lato;
+  font-family: var(--body-font);
 }
 
 h1,
@@ -30,7 +46,13 @@ h3,
   font-weight: 700;
 }
 
-// MDB sets strong to 500, which Lato does not have (it falls back to 400)
+h1,
+.post-title {
+  font-family: var(--display);
+  font-weight: 650;
+}
+
+// Override the medium emphasis from MDB.
 strong,
 b {
   font-weight: 700;

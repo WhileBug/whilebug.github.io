@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 440" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#719599"/><stop offset="1" stop-color="#dce9df" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="near" x2="0" y2="1">
+      <stop stop-color="#497876"/><stop offset="1" stop-color="#bad0c4" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="bank" x2=".25" y2="1">
+      <stop stop-color="#244e50"/><stop offset="1" stop-color="#6d9890"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#7bb4af" stop-opacity=".2"/><stop offset="1" stop-color="#b0cabb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#fbf9ef" stop-opacity="0"/><stop offset=".76" stop-color="#fbf9ef"/><stop offset="1" stop-color="#fbf9ef" stop-opacity="0"/>
+    </linearGradient>
+    <path id="pine" d="m-2 0 1-24-14 4 9-8-6 1 6-7-7 1 7-7-4 1 6-8-6 2 7-9-4 1 5-9-4 2 6-22 5 21-3-1 5 8-4-1 6 9-5-2 7 10-6-2 7 8-6-2 8 9-8-2 9 8-14-4L2 0Z"/>
+    <g id="wood">
+      <use xlink:href="#pine" transform="translate(0 0) scale(.78 .87)"/>
+      <use xlink:href="#pine" transform="translate(13 -1) scale(.7 .59)"/>
+      <use xlink:href="#pine" transform="translate(24 2) scale(.92 1.08)"/>
+      <use xlink:href="#pine" transform="translate(38 0) scale(.88 .81)"/>
+      <use xlink:href="#pine" transform="translate(49 1) scale(.7 .94)"/>
+      <use xlink:href="#pine" transform="translate(61 1) scale(.84 .69)"/>
+      <use xlink:href="#pine" transform="translate(71 0) scale(.64 .84)"/>
+      <use xlink:href="#pine" transform="translate(79 -1) scale(.72 .61)"/>
+    </g>
+    <g id="forest">
+      <path d="M-6-9 58-11 115-4 172 1 233 4 246 11 163 12 62 18-6 32Z"/>
+      <use xlink:href="#wood"/><use xlink:href="#wood" transform="translate(87 4) scale(.76 .71)"/>
+      <use xlink:href="#wood" transform="translate(150 6) scale(.55 .59)"/>
+      <use xlink:href="#wood" transform="translate(195 9) scale(.42 .39)"/>
+      <use xlink:href="#wood" transform="translate(224 7) scale(.32)"/>
+    </g>
+    <path id="gull" d="M0 0q9 1 13 8 6-6 15-2-10-1-16 5Q9 4 0 0"/>
+    <g id="ink">
+      <path d="M0 272 97 193l24 4 19-17 12-1 13-15 17-3 42-39 15 1 19 18 6 17 22 9 16 19 12-4 10 4 16 25 21 10 40 32 55 42 106 12L0 358Z"/>
+      <path d="M0 216q35-51 64-50l12-7 17 2 15 12 18 2 37 37 24 11 17 20 11 1 39 23 33 8 39 14 26 1 42 24 69 21L0 334Z"/>
+    </g>
+  </defs>
+  <g fill="#fffef7" opacity=".7">
+    <path d="M1080 128q118-7 179-6 54-15 141 2Z"/>
+    <path d="m1184 97 205-8 48 5Z"/>
+  </g>
+  <g fill="url(#ridge)" opacity=".48">
+    <use xlink:href="#ink" transform="translate(166 19) scale(.95 .87)"/>
+    <use xlink:href="#ink" transform="translate(1420 36) scale(-.86 .92)"/>
+  </g>
+  <g fill="url(#ridge)" opacity=".8">
+    <use xlink:href="#ink" transform="translate(1620 -58) scale(-1.02 1.12)"/>
+    <use xlink:href="#ink" transform="translate(-30 -34)"/>
+  </g>
+  <g fill="#325e60" opacity=".84">
+    <use xlink:href="#gull" transform="translate(412 81) rotate(-11)"/>
+    <use xlink:href="#gull" transform="translate(465 116) rotate(-32) scale(.77)"/>
+    <use xlink:href="#gull" transform="translate(379 109) rotate(-4) scale(.65)"/>
+    <use xlink:href="#gull" transform="translate(441 132) rotate(-15) scale(.44)"/>
+    <use xlink:href="#gull" transform="translate(518 113) rotate(-21) scale(.46)"/>
+  </g>
+  <path fill="url(#near)" opacity=".7" d="M0 125 36 86 57 71l10 5 9 17 15 7 6 19 14 6 17 32 10 3 17 25 11 2 4 9 28 18 7 9 13 2 38 29 22 7 7 8 49 11 16 11 158 35H0Z"/>
+  <path fill="url(#near)" d="m1600 158-33 37-8-2-24 15-18 14-19-3-30 8-56 25-23 4-17 14-58 7-50 13-119 36h455Z"/>
+  <path fill="url(#haze)" d="M0 220h1600v99H0Z"/>
+  <path fill="url(#water)" d="M0 299h1600v141H0Z"/>
+  <g fill="#4b7b79" opacity=".53">
+    <use xlink:href="#forest" transform="translate(0 272) rotate(4) scale(1.6 .78)"/>
+    <use xlink:href="#forest" transform="translate(1600 266) rotate(-5) scale(-1.63 .69)"/>
+    <path d="m0 258 57-1 78 22 121 5 99 17 68 3-423 7Zm1600-4-123 10-115 27-111 5-95 8 444 1Z"/>
+  </g>
+  <g fill="#8db1aa" opacity=".55">
+    <path d="m10 318 468-4-83 4zm270 11 256-3-8 2zm-148 21 288-6 94 3zm104 9 176-3-52 4zM1054 322l478-5-82 6zm98 11 289-1-117 3zm-59 34 474-6-47 6zm35-18 225-3-31 3z"/>
+  </g>
+  <g fill="#31595b">
+    <path d="M455 346q34 5 66-2l-10 7h-46Zm31 1 1-44q1-3 2 0l1 44Z"/>
+    <path d="M484 307q-8 12-17 34l17-3Zm8 5 9 27-9-2Z"/>
+    <path opacity=".6" d="m459 354 66-1-23 2zm17 5 34-1-18 2zm-7 3h29l-13 2z"/>
+  </g>
+  <g fill="url(#bank)">
+    <path d="M0 271 99 304 166 318 232 344 305 364 368 380 0 390Z"/>
+    <path d="M1600 246 1466 293 1327 327 1223 364 1172 382H1600Z"/>
+  </g>
+  <g fill="#345e5c">
+    <use xlink:href="#forest" transform="translate(-19 281) rotate(14) scale(1.45 1.4)"/>
+    <use xlink:href="#forest" transform="translate(1593 259) rotate(-15) scale(-1.62 1.4)"/>
+  </g>
+  <g fill="#21494a">
+    <use xlink:href="#forest" transform="translate(3 321) rotate(10) scale(.92 1.1)"/>
+    <use xlink:href="#forest" transform="translate(1612 309) rotate(-12) scale(-1.12 .95)"/>
+    <path d="M0 323q27-8 58 6l43 6 47 19 61 8 78 18 41 2-328 12Zm1600-18-74 22-41 15-87 13-44 15-121 13 367 10Z"/>
+  </g>
+</svg>

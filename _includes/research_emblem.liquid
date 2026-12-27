@@ -1,0 +1,32 @@
+<svg
+  class="research-emblem"
+  width="56"
+  height="56"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <g class="emblem-rim">
+    <path d="M5 31a27 27 0 0 1 51-11M59 33A27 27 0 0 1 8 44"/>
+    <path d="M2 42q5 1 8-2h5a3 3 0 1 0-1-6 4 4 0 0 0-8 1q-5 0-4 4h8m52-17q-5-1-8 2h-5a3 3 0 1 0 1 6 4 4 0 0 0 8-1q5 0 4-4h-8"/>
+    <path d="m28 5 4-3 4 3-4 3zm0 54 4 3 4-3-4-3z" fill="currentColor"/>
+  </g>
+  {% case include.key %}
+    {% when 'users' %}
+      <path d="M32 13q-5 5-14 6v11c0 10 4 15 14 21 10-6 14-11 14-21V19q-9-1-14-6Z"/>
+      <circle cx="32" cy="28" r="5"/>
+      <path d="M23 39q9-10 18 0M27 37l5 5 5-5"/>
+    {% when 'society' %}
+      <circle cx="32" cy="32" r="15"/>
+      <path d="M32 17c-9 7-9 23 0 30 9-7 9-23 0-30Zm-12 6q12 7 24 0M20 41q12-7 24 0M17 32h30"/>
+      <path d="M14 28a19 19 0 0 1 24-14m12 22a19 19 0 0 1-24 14"/>
+    {% when 'defense' %}
+      <path d="m32 12 5 7-2 18h-6l-2-18zM32 16v20m-14-2q14 7 28 0l-4 6H22zM30 40v8l2 4 2-4v-8"/>
+      <path d="M18 27h5v-5m-3 5v4m26-4h-5v-5m3 5v4"/>
+      <circle cx="23" cy="20" r="1.8"/><circle cx="41" cy="20" r="1.8"/>
+    {% endcase %}
+</svg>

@@ -280,6 +280,8 @@ let determineThemeSetting = () => {
 let determineComputedTheme = () => {
   let themeSetting = determineThemeSetting();
   if (themeSetting == "system") {
+    // The moonlit design defaults to dark ink unless the reader chooses light.
+    if (document.documentElement.dataset.homeStyle === "night") return "dark";
     const userPref = window.matchMedia;
     if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
       return "dark";

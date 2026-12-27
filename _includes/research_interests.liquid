@@ -1,17 +1,26 @@
-<ul class="interest-list">
-  {% for area in site.data.research_areas %}
-    <li>
-      <a class="interest-card" href="{{ '/research/' | relative_url }}#{{ area.anchor }}">
-        {% if area.image %}
-          <span class="interest-art">
-            <img src="{{ area.image | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">
-          </span>
-        {% endif %}
-        <span class="interest-text">
-          <span class="interest-name">{{ area.name }}</span>
-          <span class="interest-desc">{{ area.description }}</span>
-        </span>
-      </a>
+<ul class="research-index">
+  {% for group in site.data.research_groups %}
+    {% assign topics = site.data.research_areas | where: 'group', group.key %}
+    {% assign target = group.key %}
+    {% if topics.size == 1 %}{% assign target = topics.first.anchor %}{% endif %}
+    <li class="research-row">
+      <h3 class="research-heading">
+        <a href="{{ '/research/' | relative_url }}#{{ target }}">
+          {% include research_emblem.liquid key=group.key %}
+          {{ group.name }}
+        </a>
+      </h3>
+      {% if topics.size > 1 %}
+        <ul class="research-links">
+          {% for topic in topics %}
+            <li>
+              <a href="{{ '/research/' | relative_url }}#{{ topic.anchor }}" title="{{ topic.description | escape }}">{{ topic.name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>{{ topics.first.description }}</p>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

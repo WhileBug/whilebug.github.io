@@ -4,24 +4,24 @@
 - key: security
   label: Security
   icon: fa-solid fa-shield-halved
-  color: "#C8102E"
+  color: "#922E24"
 - key: ml
   label: AI / ML
   icon: fa-solid fa-brain
-  color: "#5B3FD9"
+  color: "#225C5A"
 - key: nlp
   label: NLP
   icon: fa-solid fa-language
-  color: "#047857"
+  color: "#435979"
 - key: cv
   label: Vision
   icon: fa-solid fa-eye
-  color: "#BE185D"
+  color: "#74425B"
 - key: systems
   label: Systems & Networking
   icon: fa-solid fa-network-wired
-  color: "#B45309"
+  color: "#865422"
 - key: preprint
   label: Preprint
   icon: fa-solid fa-file-lines
-  color: "#475569"
+  color: "#575454"

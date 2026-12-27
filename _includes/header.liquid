@@ -13,6 +13,9 @@
         {% endif %}
         <a class="brand-name" href="{{ '/' | relative_url }}">{{ site.first_name | append: ' ' | append: site.last_name }}</a>
       </div>
+      {% if page.layout != 'distill' and jekyll.environment == 'development' %}
+        <select class="home-preview" aria-label="Preview design" hidden></select>
+      {% endif %}
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"

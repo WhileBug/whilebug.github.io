@@ -1,18 +1,32 @@
-<div class="research-grid">
-  {% for area in site.data.research_areas %}
-    <section class="research-card" id="{{ area.anchor }}">
-      <img src="{{ area.image | prepend: '/assets/img/' | relative_url }}" alt="" width="1200" height="675">
-      <h2>{{ area.name }}</h2>
-      <p class="research-detail">{{ area.detail | default: area.description }}</p>
-      {% if area.papers %}
-        <ul class="research-papers">
-          {% for paper in area.papers %}
-            <li>
-              <a href="{{ paper.url }}">{{ paper.title }}</a>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </section>
+<div class="research-chapters">
+  {% for group in site.data.research_groups %}
+    {% assign topics = site.data.research_areas | where: 'group', group.key %}
+    <div class="research-chapter" id="{{ group.key }}">
+      <h2 class="research-heading">
+        {% include research_emblem.liquid key=group.key %}
+        {{ group.name }}
+      </h2>
+      <div>
+        {% for topic in topics %}
+          <section class="research-topic" id="{{ topic.anchor }}">
+            <div>
+              {% if topics.size > 1 %}
+                <h3>{{ topic.name }}</h3>
+              {% endif %}
+              <p>{{ topic.detail | default: topic.description }}</p>
+            </div>
+            {% if topic.papers %}
+              <ul class="research-papers">
+                {% for paper in topic.papers %}
+                  <li>
+                    <a href="{{ paper.url }}">{{ paper.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </section>
+        {% endfor %}
+      </div>
+    </div>
   {% endfor %}
 </div>

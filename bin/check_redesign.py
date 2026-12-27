@@ -105,13 +105,11 @@ def css_vars(css, selector_regex):
 def check_tokens():
     index = read_site("index.html")
     css = read_site("assets/css/main.css")
-    # Typography follows yrbding.github.io: Lato everywhere, dark grey headings.
-    expect("fonts.googleapis.com/css2?family=Lato" in index, "Google Fonts link does not load Lato (css2 API)")
-    expect("Roboto+Slab" not in index and "Source+Serif" not in index and "family=Inter" not in index, "an old font is still loaded")
-    expect("Lato" in css, "main.css does not set the Lato family")
-    expect("Source Serif" not in css and '"Inter"' not in css, "main.css still references Source Serif 4 / Inter")
-    # MDB sets strong{font-weight:500}; Lato has no 500, so bold text would fall back to 400.
-    expect(re.search(r"(?:^|\})(?:strong,b|b,strong)\{[^}]*font-weight:700", css) is not None, "strong/b are not set to Lato bold (700)")
+    for font in ("cormorant-garamond", "source-sans-3"):
+        filename = f"{font}.woff2"
+        expect(filename in css and filename in index, f"{filename} missing from styles or preloads")
+        expect((SITE / "assets/fonts" / filename).read_bytes()[:4] == b"wOF2", f"invalid font {filename}")
+    expect(re.search(r"(?:^|\})(?:strong,b|b,strong)\{[^}]*font-weight:700", css) is not None, "strong/b are not bold")
     expect(css_vars(css, r":root").get("--global-heading-color", "").strip().lower() == "#252525", "light headings are not yrbding dark grey #252525")
     for mode, selector in (("light", r":root"), ("dark", r"html\[data-theme=[\"']?dark[\"']?\]")):
         tokens = css_vars(css, selector)
@@ -312,46 +310,37 @@ def check_pages():
     expect(re.search(r'<h1 class="post-title">\s*News\s*</h1>', news) is not None, "news page title is not 'News'")
 
 
-RESEARCH_PALETTE = {"#eaf2fa", "#daebfe", "#8bb8e8", "#5c9bd1", "#2774ae", "#003b5c", "#ffd100", "#ffffff"}
-
-
 def check_research():
-    """Research figures: one flat SVG per area, same canvas and palette, no text or raster."""
-    anchors = research_area_anchors()
+    """Each topic belongs to one group and retains its deep link and paper list."""
     article = between(read_site("research/index.html"), "<article", "</article>")
-    srcs = re.findall(r'<img[^>]*src="(/assets/img/research/[^"?]+)', article)
-    expect(len(srcs) == len(anchors), f"research page shows {len(srcs)} figures for {len(anchors)} areas")
-    for src in srcs:
-        expect(src.endswith(".svg"), f"research figure is not an SVG: {src}")
-        path = SITE / src.lstrip("/")
-        if not (src.endswith(".svg") and path.exists()):
-            expect(path.exists(), f"research figure missing: {src}")
-            continue
-        svg = path.read_text(encoding="utf-8")
-        expect('viewBox="0 0 1200 675"' in svg, f"{src}: canvas is not 1200x675")
-        expect("<text" not in svg and "<image" not in svg, f"{src}: contains text or an embedded raster")
-        colors = {c.lower() for c in re.findall(r"#[0-9A-Fa-f]{6}\b", svg)}
-        expect(colors <= RESEARCH_PALETTE, f"{src}: colors outside the palette {sorted(colors - RESEARCH_PALETTE)}")
-    data_images = re.findall(r"^\s*image:\s*(\S+)", read_src("_data/research_areas.yml"), flags=re.M)
-    for image in data_images:
-        expect(image.endswith(".svg") and (ROOT / "assets/img" / image).exists(), f"research_areas.yml image not an existing SVG: {image}")
-    leftovers = sorted(p.name for p in (ROOT / "assets/img/research").glob("*.jpg"))
-    expect(not leftovers, f"old research JPGs still present: {leftovers}")
-    # 3x2 card grid generated from _data/research_areas.yml, one card per area.
-    expect('class="research-grid"' in article, "research page has no .research-grid")
-    entries = read_src("_data/research_areas.yml").split("\n- name:")[1:]
-    cards = re.findall(r'<section class="research-card" id="([\w-]+)"', article)
-    expect(cards == anchors, f"research cards {cards} do not match areas {anchors}")
-    for entry in entries:
-        anchor = re.search(r"^\s*anchor:\s*(\S+)", entry, re.M).group(1)
-        card = between(article, f'id="{anchor}"', "</section>")
-        papers = len(re.findall(r"^\s+url:", entry, re.M))
-        shown = between(card, '<ul class="research-papers">', "</ul>").count("<a ")
-        expect(shown == papers, f"{anchor}: card lists {shown} papers, research_areas.yml has {papers}")
+    home = home_section(read_site("index.html"), "research")
+    groups = re.findall(r"^- key: (\S+)", read_src("_data/research_groups.yml"), re.M)
+    expect(groups == ["users", "society", "defense"], f"unexpected research groups {groups}")
+    for page, block in (("home", home), ("research", article)):
+        icons = re.findall(r'<svg class="research-emblem".*?</svg>', block, re.S)
+        expect(len(icons) == len(groups) == len(set(icons)), f"{page}: expected one distinct emblem per group")
+        for svg in icons:
+            expect('viewbox="0 0 64 64"' in svg.lower() and 'stroke="currentColor"' in svg, f"{page}: inconsistent emblem")
+            expect("<image" not in svg and "<text" not in svg, f"{page}: embedded raster or text in emblem")
+    expect(re.findall(r'<div class="research-chapter" id="(.*?)">', article) == groups, "incorrect chapter order")
+    chapters = article.split('<div class="research-chapter"')[1:]
+    rows = home.split('<li class="research-row">')[1:]
+    expect(len(rows) == len(chapters) == 3, "wrong number of research groups")
+    entries = read_src("_data/research_areas.yml").split("- name: ")[1:]
+    for key, count, chapter, row in zip(groups, (3, 2, 1), chapters, rows):
+        topics = [entry for entry in entries if f"group: {key}\n" in entry]
+        expect(len(topics) == count, f"{key}: expected {count} topics")
+        for topic in topics:
+            anchor = re.search(r"^\s*anchor: (\S+)", topic, re.M).group(1)
+            expect(f'/research/#{anchor}"' in row, f"missing link to {anchor} in {key}")
+            section = between(chapter, f'id="{anchor}"', "</section>")
+            expected = re.findall(r"^\s+url: (\S+)", topic, re.M)
+            shown = re.findall(r'href="([^"]+)"', section)
+            expect(shown == expected, f"research paper links differ for {anchor}")
 
 
 def check_favicon():
-    """Bruin white-hat favicon: SVG for modern browsers, PNG fallback, iOS home-screen icon."""
+    """Sun and moon favicon: SVG for modern browsers, PNG fallback, iOS home-screen icon."""
     head = between(read_site("index.html"), "<head", "</head>")
     for rel, href in (
         ("icon", "/assets/img/favicon.svg"),

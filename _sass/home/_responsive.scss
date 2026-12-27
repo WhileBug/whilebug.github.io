@@ -1,0 +1,377 @@
+// Smaller screens
+@media (max-width: 979px) {
+  html[data-home-style="folio"] {
+    .home {
+      display: block;
+      margin-top: 2.4rem;
+    }
+    .hero {
+      position: relative;
+      top: auto;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8vw;
+      margin-bottom: 2.4rem;
+    }
+    .hero-photo {
+      width: min(30vw, 224px);
+    }
+    .hero-links {
+      border: none;
+      padding: 0;
+    }
+    .hero-name {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  html[data-home-style="signal"] {
+    .hero {
+      background-image: linear-gradient(90deg, #141330f2 15%, #141330ba 50%, transparent 75%), url("../img/home/signal.svg");
+      background-position:
+        left,
+        24% center;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  html[data-home-style] #navbar {
+    .brand {
+      gap: 0.6rem;
+      margin-right: 0.7rem;
+    }
+    .navbar-nav {
+      gap: 12px;
+    }
+  }
+  html[data-home-style="westwood"] {
+    .hero::after {
+      width: 37vw;
+    }
+    .hero-block {
+      font-size: 0.95rem;
+      span {
+        display: block;
+      }
+      span + span::before {
+        content: none;
+      }
+      & + .hero-block {
+        margin-top: 0.45rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  html[data-home-style] #navbar {
+    min-height: 60px;
+    padding-block: 0.8rem;
+    .container {
+      padding-inline: var(--gutter);
+    }
+    .navbar-nav {
+      margin: 1.2rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      text-align: center;
+      gap: 0.6rem;
+    }
+    .toggle-container {
+      grid-column: 3;
+    }
+    .nav-link {
+      padding: 0.4rem;
+    }
+  }
+
+  .home {
+    .home-bio p {
+      margin-top: 1.4rem;
+      font-size: 1.02rem;
+      line-height: 1.67;
+    }
+    .home-section {
+      margin-top: 2.3rem;
+    }
+    .home-callout {
+      padding: 0.9rem;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+    .section-title {
+      font-size: 1.72rem;
+    }
+    .hero-photo {
+      width: 132px;
+    }
+  }
+
+  html[data-home-style="signal"] {
+    .hero {
+      padding: 2rem 4%;
+    }
+    .hero-photo {
+      width: 114px;
+    }
+    .hero-name {
+      font-size: 2.65rem;
+    }
+    .hero-block {
+      font-size: 0.94rem;
+    }
+  }
+  html[data-home-style="westwood"] {
+    .hero {
+      padding-block: 2rem;
+    }
+    .hero::after {
+      width: 33vw;
+    }
+    .hero-name {
+      font-size: 2.55rem;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  html[data-home-style] {
+    #navbar {
+      .brand-name {
+        font-size: 1rem;
+      }
+      .brand-ucla {
+        padding: 5px 6px;
+        img {
+          height: 14px;
+        }
+      }
+      .home-preview {
+        font-size: 0.72rem;
+        padding-inline: 3px;
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: clamp(76px, 23vw, 115px) 1fr;
+      gap: 1.3rem clamp(14px, 5vw, 28px);
+      align-items: center;
+      margin-bottom: 0;
+    }
+    .hero-text {
+      display: contents;
+    }
+    .hero-photo {
+      width: 100%;
+      grid-row: 1;
+      grid-column: 1;
+      margin: 0;
+    }
+    .hero-name {
+      grid-row: 1;
+      grid-column: 2;
+      font-size: clamp(1.8rem, 9vw, 3.1rem);
+      margin: 0;
+      white-space: nowrap;
+    }
+    .hero-block {
+      grid-column: 1 / -1;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      span {
+        display: block;
+      }
+      span + span::before {
+        content: none;
+      }
+      & + .hero-block {
+        margin-top: -0.85rem;
+      }
+    }
+    .hero-links {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      gap: 0.5rem;
+      a {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .news .table {
+      tr {
+        display: grid;
+        padding: 0.8rem 0;
+      }
+      tr + tr {
+        border-top: 1px solid var(--global-divider-color);
+      }
+      th,
+      td {
+        display: block;
+        border: none;
+        padding: 0;
+      }
+      th {
+        width: auto !important;
+        padding-left: 2rem;
+      }
+      td {
+        margin-top: 0.45rem;
+        padding-left: 0 !important;
+      }
+      .news-icon {
+        top: -1.97rem;
+      }
+    }
+
+    .plain-list li {
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-left: 2.5rem;
+      .org-logo {
+        margin-left: -2.45rem;
+      }
+    }
+    .item-date {
+      font-size: 0.81rem;
+    }
+    .section-title {
+      font-size: clamp(1.22rem, 5.85vw, 1.7rem);
+      gap: 0.45rem;
+    }
+    .section-more {
+      font-size: 0.79rem;
+    }
+    .section-head {
+      gap: 0.4rem;
+    }
+  }
+
+  html[data-home-style="mist"] {
+    .hero {
+      display: flex;
+      padding: 1.7rem 0 0;
+      gap: 0.85rem;
+      &::after {
+        background-size: 127% 54%;
+        background-position: center top;
+        mask-image: linear-gradient(black 20%, transparent 37%);
+      }
+    }
+    --sun-position: 83% 13%;
+    --sun-size: 5vw;
+    .hero-text {
+      display: grid;
+      gap: 0.95rem;
+    }
+    .hero-photo {
+      width: 94px;
+    }
+    .hero-name {
+      grid-column: 1;
+      font-size: 2.6rem;
+    }
+    .hero-block {
+      font-size: 0.94rem;
+    }
+    .hero-block + .hero-block {
+      margin-top: -0.6rem;
+    }
+  }
+  html[data-home-style="westwood"] {
+    .hero {
+      padding-block: 1.6rem;
+    }
+    .hero::after {
+      width: min(49vw, 305px);
+    }
+    .hero-photo img {
+      border-width: 3px;
+    }
+  }
+
+  html[data-home-style="folio"] {
+    .hero {
+      margin-bottom: 1.65rem;
+    }
+    .hero-photo {
+      padding: 4px;
+      &::after {
+        width: 2rem;
+        bottom: -0.6rem;
+        right: -0.65rem;
+      }
+    }
+    .home-bio p {
+      font-size: 1.1rem;
+    }
+  }
+
+  html[data-home-style="signal"] {
+    .hero {
+      grid-template-columns: 20vw 1fr;
+      margin-top: 1.3rem;
+      padding: 1.5rem 5%;
+      background-image: linear-gradient(0deg, #141330f5, #141330b8 60%, #14133033), url("../img/home/signal.svg");
+      background-position: center;
+      border-radius: 18px;
+    }
+    .hero-name {
+      font-size: 7.6vw;
+    }
+    .hero-photo::before {
+      inset: -5px;
+    }
+    .section-title {
+      font-size: clamp(1.1rem, 5vw, 1.45rem);
+    }
+    .section-title .home-icon {
+      width: 29px;
+      height: 29px;
+      padding: 5px;
+    }
+  }
+}
+
+@media (max-width: 374px) {
+  html[data-home-style] {
+    #navbar {
+      .container {
+        padding-inline: 12px;
+      }
+      .brand {
+        gap: 0.4rem;
+        margin-right: 0.45rem;
+      }
+      .brand-name {
+        font-size: 0.88rem;
+      }
+      .brand-ucla img {
+        height: 12px;
+      }
+      .navbar-toggler {
+        padding-left: 0.25rem;
+      }
+    }
+
+    .hero-links {
+      gap: 0.4rem;
+    }
+    .section-more {
+      font-size: 0.73rem;
+    }
+  }
+  html[data-home-style="westwood"] .hero::after {
+    width: 41vw;
+  }
+  html[data-home-style="signal"] .hero-name {
+    font-size: 7vw;
+  }
+}

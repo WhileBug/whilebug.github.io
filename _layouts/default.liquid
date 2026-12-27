@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}" data-home-style="ming" data-paper-style="journal">
   <!-- Head -->
   <head>
     {% if page.redirect %}
@@ -11,6 +11,9 @@
         {% assign redirect = page.redirect | relative_url %}
       {% endif %}
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% if jekyll.environment == 'development' %}
+      {% include home/preview.liquid %}
     {% endif %}
     {% include head.liquid %}
   </head>

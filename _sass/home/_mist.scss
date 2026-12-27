@@ -1,0 +1,114 @@
+// Mist — an ink landscape framing a centered profile
+html[data-home-style="mist"] {
+  --global-bg-color: #fdfcf8;
+  --global-heading-color: #172f32;
+  --global-text-color: #2c4144;
+  --global-theme-color: #12675f;
+  --global-text-color-light: #546967;
+  --global-divider-color: #dce4dd;
+  --panel: #e8f2ea;
+  --accent: #cc6241;
+  --measure: 948px;
+  --radius: 18px;
+  --sky: #f9f6e9;
+  --sun: #eea47f;
+  --sun-size: min(4vw, 47px);
+  --sun-position: 76% 25%;
+
+  &[data-theme="dark"] {
+    --global-bg-color: #101e22;
+    --global-heading-color: #ecf5ed;
+    --global-text-color: #dbeae4;
+    --global-theme-color: #8fd5c3;
+    --global-text-color-light: #a8bbb8;
+    --global-divider-color: #2e4243;
+    --panel: #1b3436;
+    --sky: #243e42;
+    --sun: #976e59;
+    .hero::after {
+      opacity: 0.42;
+    }
+  }
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 1rem;
+    padding-block: 2.15rem 1.3rem;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 calc(50% - 50vw);
+      z-index: -1;
+    }
+    &::before {
+      background:
+        radial-gradient(circle var(--sun-size) at var(--sun-position), var(--sun) 98%, transparent),
+        linear-gradient(var(--sky), var(--global-bg-color) 94%);
+    }
+    &::after {
+      background: url("../img/home/mist.svg") center / 100% 100% no-repeat;
+      mask-image:
+        linear-gradient(transparent, black 10%, black 74%, transparent 89%),
+        linear-gradient(90deg, black 25%, transparent 37%, transparent 63%, black 75%);
+      mask-composite: intersect;
+    }
+  }
+  .hero-photo {
+    width: 112px;
+    img {
+      border-radius: 50%;
+      border: 4px solid var(--global-bg-color);
+      outline: 1px solid var(--global-divider-color);
+    }
+  }
+  .hero-name {
+    font-size: 3.3rem;
+    margin-bottom: 0.8rem;
+  }
+  .hero-links {
+    justify-content: center;
+    margin-top: 1rem;
+    a {
+      border-radius: 50%;
+      box-shadow: none;
+    }
+  }
+  .home-bio p {
+    line-height: 1.8;
+    margin-top: 1.4rem;
+  }
+  .home-callout {
+    border-radius: 10px;
+  }
+  .home-callout strong {
+    color: var(--global-theme-color);
+  }
+  .section-head {
+    border-bottom: none;
+  }
+  .section-title {
+    font-size: 1.9rem;
+    .home-icon {
+      color: var(--accent);
+    }
+  }
+  .publications ol.bibliography li .links a.btn {
+    border-radius: 100px;
+  }
+
+  @media (max-width: 1160px) {
+    --sun-position: 81% 26%;
+    .hero::after {
+      background-size: 120% 95%;
+    }
+  }
+  @media (max-width: 800px) {
+    --sun-position: 80% 16%;
+    .hero::after {
+      background-size: 118% 80%;
+      background-position: center -22%;
+      mask-image: linear-gradient(black 24%, transparent 51%);
+    }
+  }
+}

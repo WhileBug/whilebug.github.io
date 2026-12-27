@@ -1,0 +1,33 @@
+<svg
+  class="home-icon"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {% case include.name %}
+    {% when 'send' %}
+      <path d="M21 3 9 15m12-12-7.5 18L9 15l-6-4.5z"/>
+    {% when 'news' %}
+      <path d="M3 10h4l12-5v14L7 14H3zm4 0v4m-2 0 2 6h3l-2-5m14-4v2"/>
+    {% when 'research' %}
+      <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+      <ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(45 12 12)"/>
+      <ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(-45 12 12)"/>
+    {% when 'posts' %}
+      <path d="m3 21 2-6L18 2l4 4L9 19zm12-16 4 4"/>
+    {% when 'publications' %}
+      <path d="M12 6C10 4 6 4 2 4v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"/>
+    {% when 'awards' %}
+      <circle cx="12" cy="9" r="6.5"/>
+      <path d="m7.5 14-2 8 6.5-3 6.5 3-2-8M10 9l1.5 1.5L14 8"/>
+    {% when 'experience' %}
+      <rect x="2" y="7" width="20" height="14" rx="2"/>
+      <path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/>
+  {% endcase %}
+</svg>

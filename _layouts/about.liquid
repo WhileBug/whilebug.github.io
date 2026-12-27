@@ -9,7 +9,7 @@ layout: default
 
     {% if page.callout %}
       <p class="home-callout">
-        <span aria-hidden="true">🧭</span>
+        {% include home/icon.liquid name='send' %}
         <span>{{ page.callout }}</span>
       </p>
     {% endif %}
@@ -18,9 +18,7 @@ layout: default
     {% if page.announcements and page.announcements.enabled %}
       <section class="home-section" data-home-section="news">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-news"><i class="fa-solid fa-bullhorn"></i></span>News
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='news' %}News</h2>
           <a class="section-more" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
         </div>
         {% include news.liquid limit=true %}
@@ -29,11 +27,9 @@ layout: default
 
     <!-- Research interests -->
     {% if page.research_areas and page.research_areas.enabled %}
-      <section class="home-section" data-home-section="research">
+      <section class="home-section" id="research-interests" data-home-section="research">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-research"><i class="fa-solid fa-flask"></i></span>Research Interests
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='research' %}Research Interests</h2>
           <a class="section-more" href="{{ '/research/' | relative_url }}">Details &rarr;</a>
         </div>
         {% include research_interests.liquid %}
@@ -44,9 +40,7 @@ layout: default
     {% if page.latest_posts and page.latest_posts.enabled %}
       <section class="home-section" data-home-section="posts">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-posts"><i class="fa-solid fa-pen-nib"></i></span>Latest Posts
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='posts' %}Latest Posts</h2>
           <a class="section-more" href="{{ '/blog/' | relative_url }}">Blog &rarr;</a>
         </div>
         {% include latest_posts.liquid %}
@@ -55,11 +49,9 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <section class="home-section" data-home-section="publications">
+      <section class="home-section" id="selected-publications" data-home-section="publications">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-publications"><i class="fa-solid fa-book-open"></i></span>Selected Publications
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='publications' %}Selected Publications</h2>
           <a class="section-more" href="{{ '/publications/' | relative_url }}">Full list &rarr;</a>
         </div>
         {% include selected_papers.liquid %}
@@ -70,9 +62,7 @@ layout: default
     {% if page.awards %}
       <section class="home-section" data-home-section="awards">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-awards"><i class="fa-solid fa-trophy"></i></span>Honors &amp; Awards
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='awards' %}Honors &amp; Awards</h2>
         </div>
         {% include home/awards.liquid %}
       </section>
@@ -82,9 +72,7 @@ layout: default
     {% if page.experience %}
       <section class="home-section" data-home-section="experience">
         <div class="section-head">
-          <h2 class="section-title">
-            <span class="section-icon section-icon-experience"><i class="fa-solid fa-briefcase"></i></span>Experience
-          </h2>
+          <h2 class="section-title">{% include home/icon.liquid name='experience' %}Experience</h2>
           <a class="section-more" href="{{ '/cv/' | relative_url }}">Full CV &rarr;</a>
         </div>
         {% include home/experience.liquid %}

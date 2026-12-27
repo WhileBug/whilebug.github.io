@@ -1,0 +1,139 @@
+// Folio — a pinned author column and a continuous reading column
+html[data-home-style="folio"] {
+  --global-bg-color: #fbf8f1;
+  --global-heading-color: #123d34;
+  --global-text-color: #253933;
+  --global-text-color-light: #576961;
+  --global-divider-color: #dcdcd0;
+  --global-theme-color: #a3381d;
+  --accent: #dc532c;
+  --panel: #f3ebdc;
+  --measure: 1170px;
+  --radius: 2px;
+
+  &[data-theme="dark"] {
+    --global-bg-color: #14211f;
+    --global-heading-color: #f6eddb;
+    --global-text-color: #ece7dd;
+    --global-text-color-light: #b6c4bd;
+    --global-theme-color: #ff9979;
+    --global-divider-color: #394945;
+    --panel: #253633;
+  }
+
+  #navbar {
+    border-bottom-color: var(--global-heading-color);
+  }
+  .home {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 2.2rem;
+    @media (min-height: 710px) {
+      position: sticky;
+      top: 110px;
+    }
+  }
+
+  .hero-photo {
+    position: relative;
+    width: 90%;
+    padding: 9px;
+    background: #fffdf7;
+    box-shadow:
+      0 1px 4px #39260c24,
+      2px 8px 20px #39260c12;
+    transform: rotate(-3deg);
+    img {
+      aspect-ratio: 1.12;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -1.4rem;
+      right: -1.4rem;
+      width: 4.6rem;
+      aspect-ratio: 1;
+      background: repeating-conic-gradient(var(--accent) 0 10deg, transparent 10deg 22.5deg);
+      border-radius: 50%;
+      transform: rotate(9deg);
+    }
+  }
+  .hero-name {
+    font-size: 3.05rem;
+    font-style: italic;
+    margin: 0 0 1.4rem;
+  }
+  .hero-block {
+    font-size: 0.98rem;
+    span {
+      display: block;
+    }
+    span + span::before {
+      content: none;
+    }
+    & + .hero-block {
+      margin-top: 0.85rem;
+    }
+  }
+  .hero-links {
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 1.3rem;
+    a {
+      background: transparent;
+      color: var(--global-heading-color);
+      border-radius: 50%;
+      box-shadow: none;
+    }
+  }
+  .home-bio p {
+    font: 500 1.32rem/1.5 var(--display);
+    margin: 0;
+    letter-spacing: -0.012em;
+  }
+  .home-callout {
+    padding: 1.2rem 0;
+    background: transparent;
+    border-block: 1px solid var(--global-divider-color);
+    strong {
+      color: var(--global-theme-color);
+    }
+  }
+  .section-head {
+    border-bottom-color: var(--global-heading-color);
+  }
+  .section-title {
+    font-style: italic;
+  }
+  .section-more,
+  .item-date,
+  .news .table th {
+    font:
+      0.79rem/1.75 Menlo,
+      Consolas,
+      monospace;
+    letter-spacing: -0.03em;
+  }
+  .news .table {
+    th {
+      width: 7.5rem !important;
+    }
+    .news-icon {
+      background: none;
+    }
+  }
+  .publications ol.bibliography li {
+    .title {
+      font-family: var(--display);
+    }
+    .links a.btn {
+      border-radius: 2px;
+    }
+  }
+}
