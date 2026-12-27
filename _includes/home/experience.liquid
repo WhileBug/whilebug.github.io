@@ -5,11 +5,15 @@
         {%- if job.logo -%}
           <img class="org-logo" src="{{ job.logo | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy">
         {%- endif -%}
-        {{ job.position }} @ {{ job.company }}
+        <span class="job-role">{{ job.position }}</span> <span class="job-at">@</span> {{ job.company }}
       </span>
       <span class="item-date">
         {{- job.start_date | date: '%b %Y' }} &ndash;
-        {% if job.end_date %}{{ job.end_date | date: '%b %Y' }}{% else %}Present{% endif -%}
+        {% if job.end_date -%}
+          {{- job.end_date | date: '%b %Y' -}}
+        {%- else -%}
+          <span class="ongoing">Present</span>
+        {%- endif -%}
       </span>
     </li>
   {% endfor %}

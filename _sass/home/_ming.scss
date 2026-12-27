@@ -386,7 +386,8 @@ html[data-home-style="palace"] {
   }
 }
 
-html[data-home-style="night"] {
+html[data-home-style="night"],
+html[data-home-style="ming"][data-theme="dark"] {
   --painting: url("../img/home/night.webp");
   --global-heading-color: #1c2b43;
   --global-theme-color: #794515;

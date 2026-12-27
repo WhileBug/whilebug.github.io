@@ -1,0 +1,218 @@
+html[data-home-style="ming"] .post {
+  .news .table {
+    th,
+    td {
+      padding: 0.75rem 0;
+      line-height: 1.6;
+    }
+    th {
+      line-height: 1.8;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-ink);
+      width: 7.45rem !important;
+    }
+    td {
+      padding-left: 2.6rem !important;
+    }
+    .news-icon {
+      left: 2px;
+      top: 0.72rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      background: var(--enamel, #355478);
+      color: #fff1cb;
+      border: 1px solid #ffe3ac;
+      box-shadow: 0 0 0 1px var(--gilt);
+      font-size: 0.77rem;
+    }
+    .news-paper {
+      --enamel: var(--lacquer);
+    }
+    .news-intern,
+    .news-offer {
+      --enamel: #205e58;
+    }
+    .news-award,
+    .news-milestone {
+      --enamel: #81405a;
+    }
+  }
+
+  .plain-list {
+    font-size: 0.98rem;
+    li {
+      position: relative;
+      padding: 0.96rem 0 0.96rem 3.1rem;
+      line-height: 1.55;
+      border: none;
+    }
+    .org-logo {
+      position: absolute;
+      top: 0.64rem;
+      left: 1px;
+      height: 2.18rem;
+      width: 2.18rem;
+      margin: 0;
+      padding: 5px;
+      border-radius: 50%;
+      border: 1px solid var(--gilt);
+      box-shadow: inset 0 0 0 2px #f7ead2;
+    }
+    .job-role,
+    strong {
+      font-weight: 650;
+      color: var(--global-heading-color);
+    }
+    .job-at {
+      color: var(--gold-ink);
+    }
+    .ongoing {
+      color: var(--leaf);
+      font-weight: 650;
+    }
+    .item-date {
+      font-size: 0.86rem;
+    }
+  }
+
+  // The rule stops at the centers of the first and last medallions.
+  .news .table td,
+  .plain-list li {
+    --axis: calc(2px + 0.825rem);
+    --center: 1.55rem;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 var(--axis);
+      width: 1px;
+      background: var(--rule);
+    }
+  }
+  .plain-list li {
+    --axis: calc(1px + 1.09rem);
+    --center: 1.73rem;
+  }
+  .news tr:first-child td::before,
+  .plain-list li:first-child::before {
+    top: var(--center);
+  }
+  .news tr:last-child td::before,
+  .plain-list li:last-child::before {
+    height: var(--center);
+  }
+  .news tr:only-child td::before,
+  .plain-list li:only-child::before {
+    display: none;
+  }
+
+  @media (max-width: 650px) {
+    .plain-list li {
+      gap: 0.1rem;
+      padding-block: 0.8rem;
+    }
+    .news .table {
+      tr {
+        position: relative;
+        display: grid;
+        padding: 0.8rem 0;
+        border: 0;
+      }
+      th,
+      td {
+        display: block;
+        border: none;
+        padding-block: 0;
+        padding-left: 2.6rem !important;
+      }
+      th {
+        width: auto !important;
+      }
+      td {
+        position: static;
+        margin-top: 0.15rem;
+      }
+    }
+  }
+}
+
+#navbar .nav-link .home-icon {
+  display: none;
+}
+
+html[data-home-style="ming"] {
+  #navbar a.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    @media (max-width: 767px), (min-width: 940px) {
+      .home-icon {
+        display: block;
+        order: -1;
+        width: 1.15rem;
+        height: 1.15rem;
+        color: var(--global-theme-color);
+      }
+      &:is(:hover, :focus-visible) .home-icon {
+        color: var(--leaf);
+      }
+    }
+  }
+
+  [role="main"]::before {
+    bottom: -3rem;
+  }
+
+  footer.sticky-bottom {
+    position: relative;
+    border-color: var(--rule);
+    &::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      height: 25px;
+      background: var(--global-bg-color) url("../img/home/ruyi.svg") center / contain no-repeat;
+    }
+  }
+
+  @media (min-width: 1240px) {
+    &[data-theme="light"] .hero::after {
+      content: "";
+      position: absolute;
+      right: calc(100% + clamp(36px, 14vw - 136px, 160px));
+      width: min(10vw, 172px);
+      top: 28%;
+      aspect-ratio: 5 / 4;
+      pointer-events: none;
+      background: url("../img/home/cranes.svg") center / contain no-repeat;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    [role="main"]::before {
+      background: linear-gradient(90deg, transparent, var(--global-bg-color) 4vw, var(--global-bg-color) 96vw, transparent);
+    }
+    &[data-theme="dark"] {
+      --wash: 93%;
+    }
+  }
+  @media (max-width: 650px) {
+    &[data-theme="dark"] body::before {
+      background-position: 47% top;
+    }
+    .hero-name {
+      text-shadow: 0 0 8px var(--global-bg-color);
+    }
+    .section-head::after {
+      display: block;
+      background-size:
+        min(68px, 100%) auto,
+        calc(100% - 68px) 1px;
+      background-position:
+        left center,
+        left 68px center;
+    }
+  }
+}
